@@ -106,17 +106,23 @@ export default function Home() {
     const id = "live:" + lieu.titre;
     setAnt({ title: lieu.titre, text: "Le commentateur consulte ses fiches…", idle: true });
     try {
+      const niveau = levelRef.current;
       const r = await fetch(
-        `/api/story?titre=${encodeURIComponent(lieu.titre)}&lat=${lieu.lat}&lng=${lieu.lng}`
+        `/api/story?titre=${encodeURIComponent(lieu.titre)}&niveau=${niveau}`
       );
       const data = await r.json();
-      if (data.vide || data.error || !data.texts) {
-        setAnt({ title: lieu.titre, text: "Pas assez de matière pour raconter ce lieu.", idle: true });
+      if (data.vide || data.error || !data.texte) {
+        setAnt({
+          title: lieu.titre,
+          text: data.error ? "Le commentateur est resté muet : " + data.error : "Pas assez de matière pour raconter ce lieu.",
+          idle: true,
+        });
         speakingPoi.current = null;
         return;
       }
-      speakText(lieu.titre, data.texts[levelRef.current] || data.texts.recit, id);
+      speakText(data.name || lieu.titre, data.texte, id);
     } catch (_) {
+      setAnt({ title: lieu.titre, text: "Connexion au serveur impossible.", idle: true });
       speakingPoi.current = null;
     }
   }, [speakText]);
