@@ -104,16 +104,21 @@ export default function Home() {
   // Récupère le récit d'un lieu découvert en direct, puis le lit.
   const raconterLive = useCallback(async (lieu) => {
     const id = "live:" + lieu.titre;
-    setAnt({ title: lieu.titre, text: "Le commentateur consulte ses fiches…", idle: true });
+    const niveau = levelRef.current;
+
+    // 1) Le catalogue a peut-être déjà le texte (instantané, hors-ligne possible).
+    if (lieu.recits && lieu.recits[niveau] && lieu.recits[niveau].texte) {
+      speakText(lieu.nom || lieu.titre, lieu.recits[niveau].texte, id);
+      return;
+    }
+    // 2) Sinon, génération à la demande via /api/story (filet).
+    setAnt({ title: lieu.nom || lieu.titre, text: "Le commentateur consulte ses fiches…", idle: true });
     try {
-      const niveau = levelRef.current;
-      const r = await fetch(
-        `/api/story?titre=${encodeURIComponent(lieu.titre)}&niveau=${niveau}`
-      );
+      const r = await fetch(`/api/story?titre=${encodeURIComponent(lieu.titre)}&niveau=${niveau}`);
       const data = await r.json();
       if (data.vide || data.error || !data.texte) {
         setAnt({
-          title: lieu.titre,
+          title: lieu.nom || lieu.titre,
           text: data.error ? "Le commentateur est resté muet : " + data.error : "Pas assez de matière pour raconter ce lieu.",
           idle: true,
         });
@@ -122,7 +127,7 @@ export default function Home() {
       }
       speakText(data.name || lieu.titre, data.texte, id);
     } catch (_) {
-      setAnt({ title: lieu.titre, text: "Connexion au serveur impossible.", idle: true });
+      setAnt({ title: lieu.nom || lieu.titre, text: "Connexion au serveur impossible.", idle: true });
       speakingPoi.current = null;
     }
   }, [speakText]);
@@ -133,17 +138,19 @@ export default function Home() {
     setSpeaking(false);
   };
 
-  // Interroge le serveur pour découvrir un lieu racontable devant soi.
+  // Interroge le CATALOGUE (Supabase) pour les lieux proches, récits inclus.
   const decouvrirLive = useCallback(async (p) => {
     if (fetching.current) return;
     fetching.current = true;
     try {
-      const r = await fetch(`/api/nearby?lat=${p.lat}&lng=${p.lng}&rayon=3000`);
+      const r = await fetch(`/api/places?lat=${p.lat}&lng=${p.lng}&rayon=5000&limite=15`);
       const data = await r.json();
-      if (data?.lieu) {
-        const l = data.lieu;
+      for (const l of data?.lieux || []) {
         if (!liveKnown.current.some((k) => k.titre === l.titre)) {
-          liveKnown.current = [...liveKnown.current, { titre: l.titre, lat: l.lat, lng: l.lng }].slice(-30);
+          liveKnown.current = [
+            ...liveKnown.current,
+            { titre: l.titre, nom: l.nom, lat: l.lat, lng: l.lng, rayon_m: l.rayon_m, recits: l.recits },
+          ].slice(-60);
         }
       }
     } catch (_) {} finally {
@@ -182,8 +189,9 @@ export default function Home() {
       for (const l of liveKnown.current) {
         const id = "live:" + l.titre;
         const d = distM(p, l);
+        const rayon = l.rayon_m || LIVE_TRIGGER_M;
         if (
-          d < LIVE_TRIGGER_M &&
+          d < rayon &&
           (!cooldown.current[id] || now - cooldown.current[id] > COOLDOWN_MS) &&
           !speakingPoi.current
         ) {
