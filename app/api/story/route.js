@@ -1,4 +1,4 @@
-import { wikiExtract, wikiGeosearch } from "../../../lib/server";
+import { wikiExtract } from "../../../lib/server";
 
 export const runtime = "edge";
 
@@ -10,26 +10,32 @@ rythme oral).
 
 RÈGLE ABSOLUE : tu n'utilises QUE les faits présents dans le dossier fourni. Aucune date, \
 aucun nom, aucun événement qui n'y figure pas. Si le dossier est pauvre, le récit est court \
-et modeste plutôt qu'inventé. Tu peux styliser, mettre en scène, t'exclamer — jamais inventer.
+et modeste plutôt qu'inventé. Tu peux styliser, mettre en scène, t'exclamer — jamais inventer.`;
 
-Réponds UNIQUEMENT en JSON valide, sans Markdown, au format :
-{"name":"nom court du lieu","teaser":"accroche <90 caractères",
-"texts":{"flash":"~20 s (2-3 phrases)","recit":"~1 min (5-8 phrases)","passion":"~3 min, le grand récit"}}`;
+// Longueur + modèle selon le niveau. Haiku pour le flash (rapide), Sonnet pour le reste.
+const NIVEAUX = {
+  flash:   { model: "claude-haiku-4-5-20251001", max: 400,  desc: "un récit très court, 2 à 3 phrases, environ 20 secondes à voix haute" },
+  recit:   { model: "claude-sonnet-4-5",         max: 900,  desc: "un récit d'environ une minute, 5 à 8 phrases" },
+  passion: { model: "claude-sonnet-4-5",         max: 2200, desc: "le grand récit du conteur, environ 3 minutes, riche en anecdotes" },
+};
 
-// Cache mémoire par instance (persiste tant que la fonction reste "chaude").
+// Cache mémoire par instance. Clé = "titre::niveau".
 const CACHE = new Map();
 
-async function genererRecit(titre, dossier, cle) {
+async function genererNiveau(titre, dossier, niveau, cle) {
+  const n = NIVEAUX[niveau] || NIVEAUX.recit;
   const body = {
-    model: "claude-sonnet-4-5",
-    max_tokens: 3000,
+    model: n.model,
+    max_tokens: n.max,
     system: SYS,
     messages: [
       {
         role: "user",
         content:
-          `Écris les récits du lieu « ${titre} », en te fondant UNIQUEMENT sur ce dossier :\n\n` +
-          dossier.slice(0, 40000),
+          `À partir UNIQUEMENT du dossier ci-dessous, écris ${n.desc} sur « ${titre} ». ` +
+          `Réponds en JSON strict, sans Markdown : ` +
+          `{"name":"nom court","teaser":"accroche moins de 90 caractères","texte":"le récit"}.\n\n` +
+          `=== DOSSIER ===\n` + dossier.slice(0, 24000),
       },
     ],
   };
@@ -42,49 +48,39 @@ async function genererRecit(titre, dossier, cle) {
     },
     body: JSON.stringify(body),
   });
-  if (!r.ok) throw new Error(`API Claude ${r.status}: ${await r.text()}`);
+  if (!r.ok) throw new Error(`API Claude ${r.status}: ${(await r.text()).slice(0, 300)}`);
   const data = await r.json();
   let txt = (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
   txt = txt.trim().replace(/^```json/, "").replace(/^```/, "").replace(/```$/, "").trim();
   return JSON.parse(txt);
 }
 
-// GET /api/story?titre=..&lat=..&lng=..
+// GET /api/story?titre=..&niveau=flash|recit|passion
 export async function GET(req) {
   const { searchParams } = new URL(req.url);
   const titre = searchParams.get("titre");
-  const lat = parseFloat(searchParams.get("lat"));
-  const lng = parseFloat(searchParams.get("lng"));
+  const niveau = searchParams.get("niveau") || "recit";
   if (!titre) return Response.json({ error: "titre requis" }, { status: 400 });
 
   const cle = process.env.ANTHROPIC_API_KEY;
   if (!cle) return Response.json({ error: "ANTHROPIC_API_KEY non configurée sur le serveur" }, { status: 500 });
 
-  const clef = titre.toLowerCase();
-  if (CACHE.has(clef)) {
-    return Response.json({ ...CACHE.get(clef), cache: true });
-  }
+  const clef = `${titre.toLowerCase()}::${niveau}`;
+  if (CACHE.has(clef)) return Response.json({ ...CACHE.get(clef), cache: true });
 
   try {
-    // Dossier documentaire : l'article du lieu + les articles voisins immédiats.
-    let dossier = `# ${titre}\n\n` + (await wikiExtract(titre));
-    if (!Number.isNaN(lat) && !Number.isNaN(lng)) {
-      const voisins = (await wikiGeosearch(lat, lng, 1500, 5))
-        .filter((v) => v.titre.toLowerCase() !== clef)
-        .slice(0, 3);
-      for (const v of voisins) {
-        dossier += `\n\n## À proximité : ${v.titre}\n` + (await wikiExtract(v.titre, 3000));
-      }
+    const article = await wikiExtract(titre, 12000);
+    if (article.trim().length < 120) {
+      return Response.json({ vide: true, error: "pas assez de matière pour ce lieu" }, { status: 200 });
     }
-
-    if (dossier.replace(/#.*$/gm, "").trim().length < 120) {
-      return Response.json({ error: "pas assez de matière pour ce lieu", vide: true }, { status: 200 });
-    }
-
-    const recit = await genererRecit(titre, dossier, cle);
+    const dossier = `# ${titre}\n\n${article}`;
+    const gen = await genererNiveau(titre, dossier, niveau, cle);
     const resultat = {
-      ...recit,
+      name: gen.name || titre,
       commune: titre,
+      teaser: gen.teaser || "",
+      niveau,
+      texte: gen.texte || "",
       sources: "Wikipédia (CC BY-SA)",
     };
     CACHE.set(clef, resultat);
