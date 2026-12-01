@@ -1,0 +1,65 @@
+"use client";
+import { NIVEAUX } from "../lib/recit";
+
+export default function EcranReglages({ s }) {
+  const r = s.reglages;
+  return (
+    <div>
+      <h1 className="page">Réglages</h1>
+
+      <div className="groupe">
+        <span className="surtitre">Longueur des récits</span>
+        <div className="niveaux" role="radiogroup" aria-label="Longueur des récits">
+          {NIVEAUX.map((n) => (
+            <button key={n.id} role="radio" aria-checked={r.niveau === n.id} onClick={() => s.reglerReglages({ niveau: n.id })}>
+              <strong>{n.nom}</strong><small>{n.duree}</small>
+            </button>
+          ))}
+        </div>
+        <p className="note">Si un lieu n'a pas encore la longueur choisie, l'app lit la plus proche disponible. Aujourd'hui, le catalogue est surtout en Flash.</p>
+      </div>
+
+      <div className="groupe">
+        <span className="surtitre">Narration</span>
+        <div className="reglage">
+          <div className="corps">
+            <label htmlFor="auto">Déclenchement automatique</label>
+            <small>La voix se lance en approchant d'un lieu</small>
+          </div>
+          <input id="auto" type="checkbox" checked={r.auto} onChange={(e) => s.reglerReglages({ auto: e.target.checked })} />
+        </div>
+        <div className="reglage">
+          <div className="corps">
+            <label htmlFor="debit">Débit de la voix</label>
+            <small>{r.debit < 0.95 ? "Posé" : r.debit > 1.05 ? "Rapide" : "Normal"}</small>
+          </div>
+          <input id="debit" type="range" min="0.8" max="1.25" step="0.05" value={r.debit}
+            onChange={(e) => s.reglerReglages({ debit: parseFloat(e.target.value) })} />
+        </div>
+      </div>
+
+      <div className="groupe">
+        <span className="surtitre">Mains libres</span>
+        <p className="note">
+          Pendant une sortie, les boutons de votre casque ou d'une télécommande Bluetooth de guidon pilotent la voix :
+          lecture/pause, suivant pour passer un lieu, précédent pour réécouter. Les mêmes commandes apparaissent sur l'écran verrouillé.
+        </p>
+        <p className="note">
+          Limite du web : un téléphone verrouillé finit par couper le GPS d'une page web, et donc le déclenchement.
+          Gardez l'écran allumé (l'app empêche la mise en veille) ; la future appli Android lèvera cette limite.
+        </p>
+      </div>
+
+      <div className="groupe">
+        <span className="surtitre">Carnet</span>
+        <button className="bouton fantome" onClick={() => { if (confirm("Effacer le carnet et réentendre tous les lieux ?")) s.viderCarnet(); }}>
+          Effacer le carnet
+        </button>
+      </div>
+
+      <p className="note" style={{ marginTop: 28 }}>
+        Récits rédigés à partir de Wikipédia (CC BY-SA 4.0), vérifiés automatiquement contre leur source.
+      </p>
+    </div>
+  );
+}
