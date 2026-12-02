@@ -1,0 +1,78 @@
+"use client";
+// Carte des lieux proches (MapLibre + tuiles OpenFreeMap : gratuit, sans clé).
+// Chargée seulement quand l'onglet Autour est ouvert et que le mode économie est désactivé.
+import { useEffect, useRef } from "react";
+
+const STYLE = "https://tiles.openfreemap.org/styles/liberty";
+const COULEUR = { enCours: "#E8B931", entendu: "#8A857B", aVenir: "#F3EDE1" };
+
+export default function Carte({ position, capRoute, lieux, enCoursTitre, entendus, surLieu }) {
+  const conteneur = useRef(null);
+  const carte = useRef(null);
+  const marqueurs = useRef(new Map());
+  const moi = useRef(null);
+  const lib = useRef(null);
+
+  // création
+  useEffect(() => {
+    let annule = false;
+    (async () => {
+      const mod = await import("maplibre-gl");
+      const maplibre = mod.default?.Map ? mod.default : mod;
+      await import("maplibre-gl/dist/maplibre-gl.css");
+      if (annule || !conteneur.current) return;
+      lib.current = maplibre;
+      const centre = position ? [position.lng, position.lat] : [1.95, 48.58];
+      carte.current = new maplibre.Map({
+        container: conteneur.current, style: STYLE, center: centre, zoom: position ? 13 : 10,
+        attributionControl: { compact: true }, pitchWithRotate: false, dragRotate: false,
+      });
+      carte.current.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-right");
+      // marqueur « vous êtes ici » : point vert + flèche de cap
+      const el = document.createElement("div");
+      el.className = "moi";
+      el.innerHTML = '<div class="fleche"></div><div class="point"></div>';
+      moi.current = new maplibre.Marker({ element: el, rotationAlignment: "map", anchor: "center" });
+      if (position) moi.current.setLngLat(centre).addTo(carte.current);
+    })();
+    return () => { annule = true; carte.current?.remove(); carte.current = null; marqueurs.current.clear(); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // position et cap
+  useEffect(() => {
+    const c = carte.current;
+    if (!c || !position || !moi.current) return;
+    moi.current.setLngLat([position.lng, position.lat]);
+    if (!moi.current._map) moi.current.addTo(c);
+    moi.current.setRotation(capRoute ?? 0);
+    const fleche = moi.current.getElement().querySelector(".fleche");
+    if (fleche) fleche.style.opacity = capRoute == null ? 0 : 1;
+    c.easeTo({ center: [position.lng, position.lat], duration: 600 });
+  }, [position, capRoute]);
+
+  // lieux
+  useEffect(() => {
+    const c = carte.current, maplibre = lib.current;
+    if (!c || !maplibre) return;
+    const vus = new Set();
+    for (const l of lieux) {
+      vus.add(l.titre);
+      const etat = l.titre === enCoursTitre ? "enCours" : entendus.has(l.titre) ? "entendu" : "aVenir";
+      let m = marqueurs.current.get(l.titre);
+      if (!m) {
+        const el = document.createElement("button");
+        el.className = "lieu-pt";
+        el.setAttribute("aria-label", `Écouter ${l.nom || l.titre}`);
+        el.addEventListener("click", (e) => { e.stopPropagation(); surLieu(l); });
+        m = new maplibre.Marker({ element: el }).setLngLat([l.lng, l.lat]).addTo(c);
+        marqueurs.current.set(l.titre, m);
+      }
+      const el = m.getElement();
+      el.style.background = COULEUR[etat];
+      el.classList.toggle("en-cours", etat === "enCours");
+    }
+    for (const [t, m] of marqueurs.current) if (!vus.has(t)) { m.remove(); marqueurs.current.delete(t); }
+  }, [lieux, enCoursTitre, entendus, surLieu]);
+
+  return <div ref={conteneur} className="carte" role="region" aria-label="Carte des lieux proches" />;
+}
