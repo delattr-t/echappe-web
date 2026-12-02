@@ -39,6 +39,18 @@ export default function EcranReglages({ s }) {
       </div>
 
       <div className="groupe">
+        <span className="surtitre">Batterie</span>
+        <div className="reglage">
+          <div className="corps">
+            <label htmlFor="eco">Mode économie</label>
+            <small>Désactive la carte, le GPS passe en précision réduite (relevé toutes les 15 s), plus d'animation. À activer dès que la sortie dépasse 3 h.</small>
+          </div>
+          <input id="eco" type="checkbox" checked={r.eco} onChange={(e) => s.reglerReglages({ eco: e.target.checked })} />
+        </div>
+        <p className="note">Le mode GPS prend effet au prochain Départ.</p>
+      </div>
+
+      <div className="groupe">
         <span className="surtitre">Mains libres</span>
         <p className="note">
           Pendant une sortie, les boutons de votre casque ou d'une télécommande Bluetooth de guidon pilotent la voix :

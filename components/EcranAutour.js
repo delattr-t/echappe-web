@@ -1,6 +1,9 @@
 "use client";
 import { formatDist } from "../lib/geo";
 import { choisirTexte } from "../lib/recit";
+import dynamic from "next/dynamic";
+
+const Carte = dynamic(() => import("./Carte"), { ssr: false, loading: () => <div className="carte" /> });
 
 export default function EcranAutour({ s, versRoute }) {
   const lieux = s.lieux.filter((l) => choisirTexte(l, s.reglages.niveau)).slice(0, 40);
@@ -11,6 +14,13 @@ export default function EcranAutour({ s, versRoute }) {
         <h1 className="page">Autour de moi</h1>
         <span className="note">{lieux.length ? `${lieux.length} lieux` : ""}</span>
       </div>
+
+      {s.reglages.eco ? (
+        <div className="carte-off">Carte désactivée par le mode économie de batterie (Réglages).</div>
+      ) : (
+        <Carte position={s.position} capRoute={s.capRoute} lieux={lieux} enCoursTitre={s.enCours?.lieu.titre}
+          entendus={s.entendus} surLieu={(l) => { s.ecouter(l); versRoute(); }} />
+      )}
 
       {!s.position && (
         <p className="vide">Lancez une sortie (GPS ou simulation) pour voir les lieux autour de vous, triés par distance.</p>

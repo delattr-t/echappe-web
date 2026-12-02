@@ -29,7 +29,7 @@ export default function Accueil() {
 
   return (
     <>
-      <main className="app">
+      <main className={`app ${s.reglages.eco ? "eco" : ""}`}>
         <header className="entete">
           <span className="marque">Échappée</span>
           <span className={`pastille ${pastille}`} role="status">
