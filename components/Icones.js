@@ -1,4 +1,5 @@
 // Icônes au trait (pas d'emoji : lisibles et nettes à toutes tailles).
+import { useId } from "react";
 import { ICONES } from "../lib/categories";
 
 const base = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
@@ -16,8 +17,22 @@ export const IcChevron = (p) => (<svg width="20" height="20" viewBox="0 0 24 24"
 export const IcDrapeau = (p) => (<svg width="18" height="18" viewBox="0 0 24 24" {...base} {...p}><path d="M4 22V4a1 1 0 0 1 1-1h11l-1 4 1 4H5" /></svg>);
 export const IcPetitPlay = (p) => (<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...p}><path d="M7 5v14l12-7z" /></svg>);
 
-/** Pictogramme de catégorie fine (clé de lib/categories.js). */
-export const IcCategorie = ({ cle, taille = 18, ...p }) => {
+/** Médaille dorée avec le pictogramme de catégorie fine (clé de lib/categories.js). */
+export const IcCategorie = ({ cle, taille = 28, ...p }) => {
   const ic = ICONES[cle] || ICONES.autre;
-  return (<svg width={taille} height={taille} viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd" aria-hidden="true" {...p}><title>{ic.label}</title><path d={ic.d} /></svg>);
+  const id = useId();
+  return (
+    <svg width={taille} height={taille} viewBox="0 0 48 48" aria-hidden="true" {...p}>
+      <title>{ic.label}</title>
+      <defs>
+        <radialGradient id={`${id}o`} cx="35%" cy="28%" r="75%"><stop offset="0" stopColor="#F6DC7A" /><stop offset=".55" stopColor="#C9A227" /><stop offset="1" stopColor="#8E6B12" /></radialGradient>
+        <linearGradient id={`${id}b`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#A98415" /><stop offset="1" stopColor="#5E4508" /></linearGradient>
+      </defs>
+      <circle cx="24" cy="24" r="24" fill={`url(#${id}b)`} />
+      <circle cx="24" cy="24" r="21.5" fill={`url(#${id}o)`} />
+      <circle cx="24" cy="24" r="18.5" fill="none" stroke="#FFF1B3" strokeOpacity=".55" strokeWidth="1.2" />
+      <circle cx="24" cy="24" r="17.3" fill="none" stroke="#6E5208" strokeOpacity=".45" strokeWidth=".8" />
+      <g transform="translate(8.4 8.4) scale(1.3)"><path d={ic.d} fill="#3A2A05" fillRule="evenodd" /></g>
+    </svg>
+  );
 };

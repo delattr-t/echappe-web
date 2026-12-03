@@ -2,7 +2,7 @@
 // Carte des lieux proches (MapLibre + tuiles OSM France : gratuit, sans clé).
 // Chargée seulement quand l'onglet Autour est ouvert et que le mode économie est désactivé.
 import { useEffect, useRef } from "react";
-import { categorieFine, svgCategorie } from "../lib/categories";
+import { categorieFine, svgMedaille } from "../lib/categories";
 
 // Fond OpenStreetMap en tuiles images : aucun style tiers à interpréter, rien ne peut casser.
 const STYLE = {
@@ -24,13 +24,12 @@ const STYLE = {
   },
   layers: [{ id: "osm", type: "raster", source: "osm" }],
 };
-// Cercle jaune foncé par défaut, doré vif pour le lieu en cours, gris une fois entendu.
-const COULEUR = { enCours: "#E8B931", entendu: "#8A857B", aVenir: "#C9A227" };
 
 export default function Carte({ position, capRoute, lieux, enCoursTitre, entendus, surLieu }) {
   const conteneur = useRef(null);
   const carte = useRef(null);
   const marqueurs = useRef(new Map());
+  const compteur = useRef(0); // ids uniques pour les dégradés SVG des médailles
   const moi = useRef(null);
   const lib = useRef(null);
 
@@ -84,15 +83,15 @@ export default function Carte({ position, capRoute, lieux, enCoursTitre, entendu
       if (!m) {
         const el = document.createElement("button");
         el.className = "lieu-pt";
-        el.innerHTML = svgCategorie(categorieFine(l), 18);
+        el.innerHTML = svgMedaille(categorieFine(l), 30, "m" + (compteur.current++));
         el.setAttribute("aria-label", `Écouter ${l.nom || l.titre}`);
         el.addEventListener("click", (e) => { e.stopPropagation(); surLieu(l); });
         m = new maplibre.Marker({ element: el }).setLngLat([l.lng, l.lat]).addTo(c);
         marqueurs.current.set(l.titre, m);
       }
       const el = m.getElement();
-      el.style.background = COULEUR[etat];
       el.classList.toggle("en-cours", etat === "enCours");
+      el.classList.toggle("entendu", etat === "entendu");
     }
     for (const [t, m] of marqueurs.current) if (!vus.has(t)) { m.remove(); marqueurs.current.delete(t); }
   }, [lieux, enCoursTitre, entendus, surLieu]);

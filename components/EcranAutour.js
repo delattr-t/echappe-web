@@ -43,7 +43,7 @@ export default function EcranAutour({ s, versRoute }) {
                 {val}<small>{unite}</small>
               </span>
               <span className="corps">
-                <strong><IcCategorie cle={categorieFine(l)} taille={16} className="ic-cat" />{l.nom || l.titre}</strong>
+                <strong><IcCategorie cle={categorieFine(l)} taille={22} className="ic-cat" />{l.nom || l.titre}</strong>
                 <span>{[l.commune, l.c && l.c !== "derriere" ? l.c : null].filter(Boolean).join(" · ") || " "}</span>
               </span>
               <span className={`etat ${enCours ? "or" : entendu ? "gris" : ""}`}>

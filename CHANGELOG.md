@@ -3,7 +3,7 @@
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
 ## 1.3.0 — 3 décembre 2026
-- Pictogrammes par catégorie (château, église, lac, rivière, forêt, parc, musée, gare, moulin, pont, village…) dans un cercle jaune foncé sur la carte, et devant chaque nom dans la liste « Autour ». Dessins vectorisés depuis une planche d'icônes fournie par Thibaut.
+- Pictogrammes par catégorie (château, église, lac, rivière, forêt, parc, musée, gare, moulin, pont, village…) en médailles dorées sur la carte (le lieu en cours bat doucement, les lieux entendus passent en gris), et devant chaque nom dans la liste « Autour ». Dessins vectorisés depuis une planche d'icônes fournie par Thibaut.
 - Catégorie fine déduite du titre (lib/categories.js) : le premier mot-clé du titre décide, la famille du catalogue sert de repli.
 
 ## 1.2.1 — 3 décembre 2026
