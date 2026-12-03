@@ -2,6 +2,9 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 1.4.0 — 4 décembre 2026
+- Carte : une pression sur une médaille ouvre une bulle (nom, catégorie, commune, distance) avec un bouton « Écouter » ; le récit ne se lance plus au simple appui.
+
 ## 1.3.1 — 3 décembre 2026
 - Carte : le cercle de déclenchement est dessiné en HTML (plus en couche vectorielle), car il restait invisible quand le worker de MapLibre ne se chargeait pas.
 - Démarrage : l'attente du son silencieux et du maintien d'écran est bornée à 1,5 s (plus de blocage possible sur « Départ »).
