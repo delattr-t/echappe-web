@@ -2,6 +2,9 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 1.4.1 — 4 décembre 2026
+- Carte : fond OSM « Humanitaire » (plus pâle, moins chargé), désaturé et adouci par MapLibre pour faire ressortir les médailles.
+
 ## 1.4.0 — 4 décembre 2026
 - Carte : une pression sur une médaille ouvre une bulle (nom, catégorie, commune, distance) avec un bouton « Écouter » ; le récit ne se lance plus au simple appui.
 
