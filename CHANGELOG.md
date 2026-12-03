@@ -2,7 +2,7 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
-## 1.2.1 — 2026-12-03
+## 1.2.1 — 3 décembre 2026
 - Carte : tuiles OpenStreetMap France (Carto exige désormais une clé d'API, fond « API KEY REQUIRED »).
 
 ## 1.2.0 — 3 décembre 2026
