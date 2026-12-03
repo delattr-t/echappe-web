@@ -1,5 +1,6 @@
 "use client";
 import { NIVEAUX } from "../lib/recit";
+import { VERSION, DATE_VERSION } from "../lib/version";
 
 export default function EcranReglages({ s }) {
   const r = s.reglages;
@@ -71,6 +72,10 @@ export default function EcranReglages({ s }) {
 
       <p className="note" style={{ marginTop: 28 }}>
         Récits rédigés à partir de Wikipédia (CC BY-SA 4.0), vérifiés automatiquement contre leur source.
+      </p>
+      <p className="note" style={{ marginTop: 10 }}>
+        Échappée <strong>v{VERSION}</strong> · {DATE_VERSION} ·{" "}
+        <a href="https://github.com/delattr-t/echappe-web/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">historique des versions</a>
       </p>
     </div>
   );

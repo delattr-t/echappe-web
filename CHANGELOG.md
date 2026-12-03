@@ -1,0 +1,27 @@
+# Historique des versions
+
+Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
+
+## 1.2.0 — 3 décembre 2026
+- Carte : fond Carto Voyager (tuiles images). Les deux fonds précédents ne se chargeaient pas
+  sur téléphone : le style vectoriel OpenFreeMap (erreur dans le style, rejeté par MapLibre),
+  puis les tuiles OpenStreetMap officielles (requêtes refusées depuis un site tiers).
+- Numéro de version visible dans Réglages.
+
+## 1.1.0 — 2 décembre 2026
+- Transitions du commentateur : liaisons entre lieux voisins (« Après le château, son église »),
+  annonce du prochain lieu droit devant, anti-redite entre deux sites naturels proches.
+- Catégorie par lieu dans le catalogue (village, château, église, nature, eau, monument, événement).
+- Carte des lieux proches dans l'onglet Autour (MapLibre).
+- Mode économie de batterie : carte désactivée, GPS en précision réduite, animations coupées.
+
+## 1.0.0 — 1er décembre 2026
+- L'app lit tout le catalogue Supabase (plus de lieux écrits en dur) et recharge les lieux en roulant.
+- File d'attente, un lieu par sortie, « à venir », amorce « sur votre droite / gauche » selon le cap,
+  repli automatique sur le niveau disponible.
+- Mains libres : casque et télécommande Bluetooth, commandes sur l'écran verrouillé, anti-veille.
+- Écrans Route, Autour, Carnet (source Wikipédia, signalement), Réglages.
+- Service worker réseau d'abord ; ping quotidien pour que Supabase ne se mette plus en pause.
+
+## 0.x — juillet à novembre 2026
+- Prototype : 6 lieux en dur, voix du navigateur, mode direct Supabase.
