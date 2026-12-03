@@ -4,6 +4,7 @@ Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur l
 
 ## 1.3.0 — 3 décembre 2026
 - Pictogrammes par catégorie (château, église, lac, rivière, forêt, parc, musée, gare, moulin, pont, village…) en médailles dorées sur la carte (le lieu en cours bat doucement, les lieux entendus passent en gris), et devant chaque nom dans la liste « Autour ». Dessins vectorisés depuis une planche d'icônes fournie par Thibaut.
+- Carte : cercle pointillé doré de 450 m autour de la position = zone de déclenchement (un lieu se lance dès que son point entre dans le cercle).
 - Catégorie fine déduite du titre (lib/categories.js) : le premier mot-clé du titre décide, la famille du catalogue sert de repli.
 
 ## 1.2.1 — 3 décembre 2026
