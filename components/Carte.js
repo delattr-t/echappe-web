@@ -24,7 +24,8 @@ const STYLE = {
   },
   layers: [{ id: "osm", type: "raster", source: "osm" }],
 };
-const COULEUR = { enCours: "#E8B931", entendu: "#8A857B", aVenir: "#F3EDE1" };
+// Cercle jaune foncé par défaut, doré vif pour le lieu en cours, gris une fois entendu.
+const COULEUR = { enCours: "#E8B931", entendu: "#8A857B", aVenir: "#C9A227" };
 
 export default function Carte({ position, capRoute, lieux, enCoursTitre, entendus, surLieu }) {
   const conteneur = useRef(null);
@@ -83,7 +84,7 @@ export default function Carte({ position, capRoute, lieux, enCoursTitre, entendu
       if (!m) {
         const el = document.createElement("button");
         el.className = "lieu-pt";
-        el.innerHTML = svgCategorie(categorieFine(l), 14);
+        el.innerHTML = svgCategorie(categorieFine(l), 18);
         el.setAttribute("aria-label", `Écouter ${l.nom || l.titre}`);
         el.addEventListener("click", (e) => { e.stopPropagation(); surLieu(l); });
         m = new maplibre.Marker({ element: el }).setLngLat([l.lng, l.lat]).addTo(c);

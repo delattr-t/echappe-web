@@ -130,8 +130,8 @@ nav.onglets button[aria-current="page"]{color:var(--or)}
 .lieu-pt{width:26px;height:26px;border-radius:50%;border:2px solid #000;background:var(--creme);color:#141413;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.5)}
 .lieu-pt svg{display:block}
 .lieu-pt.en-cours{width:32px;height:32px;box-shadow:0 0 0 6px rgba(232,185,49,.35)}
-.lieu-pt.en-cours svg{width:18px;height:18px}
-.ic-cat{vertical-align:-3px;margin-right:7px;color:var(--gris)}
+.lieu-pt.en-cours svg{width:22px;height:22px}
+.ic-cat{vertical-align:-3px;margin-right:7px;color:#C9A227}
 .moi{width:40px;height:40px;position:relative}
 .moi .point{position:absolute;left:13px;top:13px;width:14px;height:14px;border-radius:50%;background:var(--vert);border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.4)}
 .moi .fleche{position:absolute;left:14px;top:-2px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:12px solid var(--vert)}

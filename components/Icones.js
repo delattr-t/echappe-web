@@ -19,5 +19,5 @@ export const IcPetitPlay = (p) => (<svg width="16" height="16" viewBox="0 0 24 2
 /** Pictogramme de catégorie fine (clé de lib/categories.js). */
 export const IcCategorie = ({ cle, taille = 18, ...p }) => {
   const ic = ICONES[cle] || ICONES.autre;
-  return (<svg width={taille} height={taille} viewBox="0 0 24 24" {...base} {...p}><title>{ic.label}</title><path d={ic.d} /></svg>);
+  return (<svg width={taille} height={taille} viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd" aria-hidden="true" {...p}><title>{ic.label}</title><path d={ic.d} /></svg>);
 };
