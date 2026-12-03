@@ -3,7 +3,6 @@
 // Chargée seulement quand l'onglet Autour est ouvert et que le mode économie est désactivé.
 import { useEffect, useRef } from "react";
 import { categorieFine, svgMedaille } from "../lib/categories";
-import { cercleGeoJSON } from "../lib/geo";
 import { RAYON_DEFAUT_M } from "../lib/useSortie";
 
 // Fond OpenStreetMap en tuiles images : aucun style tiers à interpréter, rien ne peut casser.
@@ -34,6 +33,8 @@ export default function Carte({ position, capRoute, lieux, rayon, enCoursTitre, 
   const compteur = useRef(0); // ids uniques pour les dégradés SVG des médailles
   const moi = useRef(null);
   const lib = useRef(null);
+  const zone = useRef(null);  // marqueur HTML du cercle de déclenchement
+  const rayonRef = useRef(rayon || RAYON_DEFAUT_M);
 
   // création
   useEffect(() => {
@@ -45,18 +46,38 @@ export default function Carte({ position, capRoute, lieux, rayon, enCoursTitre, 
       if (annule || !conteneur.current) return;
       lib.current = maplibre;
       const centre = position ? [position.lng, position.lat] : [1.95, 48.58];
+      if (typeof window !== "undefined") window.__echappeeCarte = null;
       carte.current = new maplibre.Map({
         container: conteneur.current, style: STYLE, center: centre, zoom: position ? 13 : 10,
         attributionControl: { compact: true }, pitchWithRotate: false, dragRotate: false,
       });
       carte.current.on("error", (e) => console.warn("carte :", e?.error?.message || e));
+      if (typeof window !== "undefined") window.__echappeeCarte = carte.current; // pour les tests
       carte.current.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-right");
       // marqueur « vous êtes ici » : point vert + flèche de cap
       const el = document.createElement("div");
       el.className = "moi";
       el.innerHTML = '<div class="fleche"></div><div class="point"></div>';
       moi.current = new maplibre.Marker({ element: el, rotationAlignment: "map", anchor: "center" });
-      if (position) moi.current.setLngLat(centre).addTo(carte.current);
+      // cercle de déclenchement : un lieu se lance dès que son point entre dedans.
+      // Marqueur HTML (pas une couche GeoJSON) : indépendant du worker MapLibre, léger pour le GPU.
+      const z = document.createElement("div");
+      z.className = "zone";
+      zone.current = new maplibre.Marker({ element: z, anchor: "center" });
+      const dimensionner = () => {
+        const c = carte.current, pos = zone.current?.getLngLat();
+        if (!c || !pos) return;
+        const mParPx = (156543.03 * Math.cos((pos.lat * Math.PI) / 180)) / Math.pow(2, c.getZoom());
+        const px = Math.round((2 * rayonRef.current) / mParPx);
+        z.style.width = z.style.height = `${px}px`;
+      };
+      zone.current.dimensionner = dimensionner;
+      carte.current.on("zoom", dimensionner);
+      if (position) {
+        moi.current.setLngLat(centre).addTo(carte.current);
+        zone.current.setLngLat(centre).addTo(carte.current);
+        dimensionner();
+      }
     })();
     return () => { annule = true; carte.current?.remove(); carte.current = null; marqueurs.current.clear(); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -67,16 +88,13 @@ export default function Carte({ position, capRoute, lieux, rayon, enCoursTitre, 
     if (!c || !position || !moi.current) return;
     moi.current.setLngLat([position.lng, position.lat]);
     if (!moi.current._map) moi.current.addTo(c);
-    // zone de déclenchement : un lieu se lance dès que son point entre dans ce cercle
-    const zone = cercleGeoJSON(position, rayon || RAYON_DEFAUT_M);
-    const poser = () => {
-      const src = c.getSource("zone");
-      if (src) { src.setData(zone); return; }
-      c.addSource("zone", { type: "geojson", data: zone });
-      c.addLayer({ id: "zone-fond", type: "fill", source: "zone", paint: { "fill-color": "#E8B931", "fill-opacity": 0.08 } });
-      c.addLayer({ id: "zone-bord", type: "line", source: "zone", paint: { "line-color": "#E8B931", "line-width": 2, "line-dasharray": [2, 2], "line-opacity": 0.9 } });
-    };
-    if (c.isStyleLoaded()) poser(); else c.once("load", poser);
+    // cercle de déclenchement, centré sur la position, rayon à l'échelle de la carte
+    if (zone.current) {
+      rayonRef.current = rayon || RAYON_DEFAUT_M;
+      zone.current.setLngLat([position.lng, position.lat]);
+      if (!zone.current._map) zone.current.addTo(c);
+      zone.current.dimensionner();
+    }
     moi.current.setRotation(capRoute ?? 0);
     const fleche = moi.current.getElement().querySelector(".fleche");
     if (fleche) fleche.style.opacity = capRoute == null ? 0 : 1;

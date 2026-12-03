@@ -2,6 +2,10 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 1.3.1 — 3 décembre 2026
+- Carte : le cercle de déclenchement est dessiné en HTML (plus en couche vectorielle), car il restait invisible quand le worker de MapLibre ne se chargeait pas.
+- Démarrage : l'attente du son silencieux et du maintien d'écran est bornée à 1,5 s (plus de blocage possible sur « Départ »).
+
 ## 1.3.0 — 3 décembre 2026
 - Pictogrammes par catégorie (château, église, lac, rivière, forêt, parc, musée, gare, moulin, pont, village…) en médailles dorées sur la carte (le lieu en cours bat doucement, les lieux entendus passent en gris), et devant chaque nom dans la liste « Autour ». Dessins vectorisés depuis une planche d'icônes fournie par Thibaut.
 - Rayon de déclenchement réglable (Réglages, curseur 200 m – 1,5 km, 450 m par défaut) ; la carte dessine ce cercle en pointillé doré autour de la position : un lieu se lance dès que son point entre dedans.
