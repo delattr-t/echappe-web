@@ -3,7 +3,20 @@
 // Chargée seulement quand l'onglet Autour est ouvert et que le mode économie est désactivé.
 import { useEffect, useRef } from "react";
 
-const STYLE = "https://tiles.openfreemap.org/styles/liberty";
+// Fond OpenStreetMap en tuiles images : aucun style tiers à interpréter, rien ne peut casser.
+const STYLE = {
+  version: 8,
+  sources: {
+    osm: {
+      type: "raster",
+      tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+      tileSize: 256,
+      maxzoom: 19,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    },
+  },
+  layers: [{ id: "osm", type: "raster", source: "osm" }],
+};
 const COULEUR = { enCours: "#E8B931", entendu: "#8A857B", aVenir: "#F3EDE1" };
 
 export default function Carte({ position, capRoute, lieux, enCoursTitre, entendus, surLieu }) {
@@ -27,6 +40,7 @@ export default function Carte({ position, capRoute, lieux, enCoursTitre, entendu
         container: conteneur.current, style: STYLE, center: centre, zoom: position ? 13 : 10,
         attributionControl: { compact: true }, pitchWithRotate: false, dragRotate: false,
       });
+      carte.current.on("error", (e) => console.warn("carte :", e?.error?.message || e));
       carte.current.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-right");
       // marqueur « vous êtes ici » : point vert + flèche de cap
       const el = document.createElement("div");
