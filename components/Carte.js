@@ -3,6 +3,8 @@
 // Chargée seulement quand l'onglet Autour est ouvert et que le mode économie est désactivé.
 import { useEffect, useRef } from "react";
 import { categorieFine, svgMedaille } from "../lib/categories";
+import { cercleGeoJSON } from "../lib/geo";
+import { RAYON_DEFAUT_M } from "../lib/useSortie";
 
 // Fond OpenStreetMap en tuiles images : aucun style tiers à interpréter, rien ne peut casser.
 const STYLE = {
@@ -25,7 +27,7 @@ const STYLE = {
   layers: [{ id: "osm", type: "raster", source: "osm" }],
 };
 
-export default function Carte({ position, capRoute, lieux, enCoursTitre, entendus, surLieu }) {
+export default function Carte({ position, capRoute, lieux, rayon, enCoursTitre, entendus, surLieu }) {
   const conteneur = useRef(null);
   const carte = useRef(null);
   const marqueurs = useRef(new Map());
@@ -65,11 +67,21 @@ export default function Carte({ position, capRoute, lieux, enCoursTitre, entendu
     if (!c || !position || !moi.current) return;
     moi.current.setLngLat([position.lng, position.lat]);
     if (!moi.current._map) moi.current.addTo(c);
+    // zone de déclenchement : un lieu se lance dès que son point entre dans ce cercle
+    const zone = cercleGeoJSON(position, rayon || RAYON_DEFAUT_M);
+    const poser = () => {
+      const src = c.getSource("zone");
+      if (src) { src.setData(zone); return; }
+      c.addSource("zone", { type: "geojson", data: zone });
+      c.addLayer({ id: "zone-fond", type: "fill", source: "zone", paint: { "fill-color": "#E8B931", "fill-opacity": 0.08 } });
+      c.addLayer({ id: "zone-bord", type: "line", source: "zone", paint: { "line-color": "#E8B931", "line-width": 2, "line-dasharray": [2, 2], "line-opacity": 0.9 } });
+    };
+    if (c.isStyleLoaded()) poser(); else c.once("load", poser);
     moi.current.setRotation(capRoute ?? 0);
     const fleche = moi.current.getElement().querySelector(".fleche");
     if (fleche) fleche.style.opacity = capRoute == null ? 0 : 1;
     c.easeTo({ center: [position.lng, position.lat], duration: 600 });
-  }, [position, capRoute]);
+  }, [position, capRoute, rayon]);
 
   // lieux
   useEffect(() => {

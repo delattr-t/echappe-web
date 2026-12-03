@@ -37,6 +37,14 @@ export default function EcranReglages({ s }) {
           <input id="debit" type="range" min="0.8" max="1.25" step="0.05" value={r.debit}
             onChange={(e) => s.reglerReglages({ debit: parseFloat(e.target.value) })} />
         </div>
+        <div className="reglage">
+          <div className="corps">
+            <label htmlFor="rayon">Rayon de déclenchement</label>
+            <small>{r.rayon >= 1000 ? `${(r.rayon / 1000).toFixed(1)} km` : `${r.rayon} m`} · un lieu se lance quand il entre dans ce cercle</small>
+          </div>
+          <input id="rayon" type="range" min="200" max="1500" step="50" value={r.rayon || 450}
+            onChange={(e) => s.reglerReglages({ rayon: parseInt(e.target.value, 10) })} />
+        </div>
       </div>
 
       <div className="groupe">
