@@ -2,6 +2,11 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 1.5.0 — 4 décembre 2026
+- Carte et liste Autour : les lieux dans un rayon de 12 km (250 max) s'affichent, en version légère (nom, commune, position, catégorie — ~16 Ko, rechargés tous les 2,5 km). Le moteur de récit garde ses 3 km avec textes complets.
+- « Écouter » un lieu lointain charge son récit à la demande (`/api/place`).
+- Base : fonctions `lieux_proches_leger` et `lieu_complet`.
+
 ## 1.4.1 — 4 décembre 2026
 - Carte : fond OSM « Humanitaire » (plus pâle, moins chargé), désaturé et adouci par MapLibre pour faire ressortir les médailles.
 

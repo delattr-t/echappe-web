@@ -121,7 +121,7 @@ export default function Carte({ position, capRoute, lieux, rayon, enCoursTitre, 
       let m = marqueurs.current.get(l.titre);
       if (!m) {
         const el = document.createElement("button");
-        el.className = "lieu-pt";
+        el.className = "lieu-pt" + (l.loin ? " loin" : "");
         el.innerHTML = svgMedaille(categorieFine(l), 30, "m" + (compteur.current++));
         el.setAttribute("aria-label", l.nom || l.titre);
         el.addEventListener("click", (e) => {
@@ -146,6 +146,7 @@ export default function Carte({ position, capRoute, lieux, rayon, enCoursTitre, 
       const el = m.getElement();
       el.classList.toggle("en-cours", etat === "enCours");
       el.classList.toggle("entendu", etat === "entendu");
+      el.classList.toggle("loin", !!l.loin && etat === "aVenir");
     }
     for (const [t, m] of marqueurs.current) if (!vus.has(t)) { m.remove(); marqueurs.current.delete(t); }
   }, [lieux, enCoursTitre, entendus, surLieu]);

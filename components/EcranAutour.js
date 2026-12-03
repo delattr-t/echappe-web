@@ -8,7 +8,9 @@ import dynamic from "next/dynamic";
 const Carte = dynamic(() => import("./Carte"), { ssr: false, loading: () => <div className="carte" /> });
 
 export default function EcranAutour({ s, versRoute }) {
-  const lieux = s.lieux.filter((l) => choisirTexte(l, s.reglages.niveau)).slice(0, 40);
+  // proches avec un texte dans le niveau choisi, plus les lointains (légers, texte chargé à la demande)
+  const tous = s.lieuxCarte.filter((l) => l.loin || choisirTexte(l, s.reglages.niveau));
+  const lieux = tous.slice(0, 80); // la liste ; la carte reçoit tout
 
   return (
     <div>
@@ -20,7 +22,7 @@ export default function EcranAutour({ s, versRoute }) {
       {s.reglages.eco ? (
         <div className="carte-off">Carte désactivée par le mode économie de batterie (Réglages).</div>
       ) : (
-        <Carte position={s.position} capRoute={s.capRoute} lieux={lieux} rayon={s.reglages.rayon} enCoursTitre={s.enCours?.lieu.titre}
+        <Carte position={s.position} capRoute={s.capRoute} lieux={tous} rayon={s.reglages.rayon} enCoursTitre={s.enCours?.lieu.titre}
           entendus={s.entendus} surLieu={(l) => { s.ecouter(l); versRoute(); }} />
       )}
 
@@ -28,7 +30,7 @@ export default function EcranAutour({ s, versRoute }) {
         <p className="vide">Lancez une sortie (GPS ou simulation) pour voir les lieux autour de vous, triés par distance.</p>
       )}
       {s.position && !lieux.length && (
-        <p className="vide">Aucun lieu raconté à moins de 3 km. Le catalogue couvre pour l'instant les Yvelines et quelques lieux voisins.</p>
+        <p className="vide">Aucun lieu raconté à moins de 12 km. Le catalogue couvre pour l'instant les Yvelines et quelques lieux voisins.</p>
       )}
 
       <div className="liste">
@@ -37,7 +39,7 @@ export default function EcranAutour({ s, versRoute }) {
           const entendu = s.entendus.has(l.titre);
           const [val, unite] = formatDist(l.d).split(" ");
           return (
-            <button key={l.titre} className="ligne" onClick={() => { s.ecouter(l); versRoute(); }}
+            <button key={l.titre} className={"ligne" + (l.loin ? " loin" : "")} onClick={() => { s.ecouter(l); versRoute(); }}
               aria-label={`Écouter ${l.nom || l.titre}, à ${formatDist(l.d)}`}>
               <span className="pastille-dist" style={{ color: enCours ? "var(--or)" : undefined }}>
                 {val}<small>{unite}</small>
