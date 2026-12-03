@@ -13,19 +13,23 @@ const STYLE = {
   sources: {
     osm: {
       type: "raster",
-      // OpenStreetMap France : tuiles gratuites, sans clé, ouvertes aux sites tiers
-      // (Carto exige une clé d'API depuis fin 2026, osm.org refuse les hotlinks).
+      // OpenStreetMap France, rendu « Humanitaire » : palette pâle, moins chargé que le rendu
+      // standard. Gratuit, sans clé, ouvert aux sites tiers (Carto exige une clé depuis fin 2026).
       tiles: [
-        "https://a.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png",
-        "https://b.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png",
-        "https://c.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png",
+        "https://a.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
+        "https://b.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
+        "https://c.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png",
       ],
       tileSize: 256,
       maxzoom: 19,
       attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> France',
     },
   },
-  layers: [{ id: "osm", type: "raster", source: "osm" }],
+  layers: [{
+    id: "osm", type: "raster", source: "osm",
+    // fond adouci : désaturé et un peu moins contrasté, pour que médailles et cercle ressortent
+    paint: { "raster-saturation": -0.65, "raster-contrast": -0.15, "raster-brightness-max": 0.92 },
+  }],
 };
 
 export default function Carte({ position, capRoute, lieux, rayon, enCoursTitre, entendus, surLieu }) {
