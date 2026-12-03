@@ -2,6 +2,9 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 1.2.1 — 2026-12-03
+- Carte : tuiles OpenStreetMap France (Carto exige désormais une clé d'API, fond « API KEY REQUIRED »).
+
 ## 1.2.0 — 3 décembre 2026
 - Carte : fond Carto Voyager (tuiles images). Les deux fonds précédents ne se chargeaient pas
   sur téléphone : le style vectoriel OpenFreeMap (erreur dans le style, rejeté par MapLibre),

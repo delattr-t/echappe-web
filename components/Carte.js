@@ -1,5 +1,5 @@
 "use client";
-// Carte des lieux proches (MapLibre + tuiles OpenFreeMap : gratuit, sans clé).
+// Carte des lieux proches (MapLibre + tuiles OSM France : gratuit, sans clé).
 // Chargée seulement quand l'onglet Autour est ouvert et que le mode économie est désactivé.
 import { useEffect, useRef } from "react";
 
@@ -9,15 +9,16 @@ const STYLE = {
   sources: {
     osm: {
       type: "raster",
-      // Carto Voyager : tuiles gratuites conçues pour les sites tiers (OSM bloque souvent les hotlinks).
+      // OpenStreetMap France : tuiles gratuites, sans clé, ouvertes aux sites tiers
+      // (Carto exige une clé d'API depuis fin 2026, osm.org refuse les hotlinks).
       tiles: [
-        "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
-        "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
-        "https://c.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
+        "https://a.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png",
+        "https://b.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png",
+        "https://c.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png",
       ],
       tileSize: 256,
       maxzoom: 19,
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>',
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> France',
     },
   },
   layers: [{ id: "osm", type: "raster", source: "osm" }],
