@@ -2,6 +2,7 @@
 // Carte des lieux proches (MapLibre + tuiles OSM France : gratuit, sans clé).
 // Chargée seulement quand l'onglet Autour est ouvert et que le mode économie est désactivé.
 import { useEffect, useRef } from "react";
+import { categorieFine, svgCategorie } from "../lib/categories";
 
 // Fond OpenStreetMap en tuiles images : aucun style tiers à interpréter, rien ne peut casser.
 const STYLE = {
@@ -82,6 +83,7 @@ export default function Carte({ position, capRoute, lieux, enCoursTitre, entendu
       if (!m) {
         const el = document.createElement("button");
         el.className = "lieu-pt";
+        el.innerHTML = svgCategorie(categorieFine(l), 14);
         el.setAttribute("aria-label", `Écouter ${l.nom || l.titre}`);
         el.addEventListener("click", (e) => { e.stopPropagation(); surLieu(l); });
         m = new maplibre.Marker({ element: el }).setLngLat([l.lng, l.lat]).addTo(c);

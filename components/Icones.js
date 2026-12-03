@@ -1,4 +1,6 @@
 // Icônes au trait (pas d'emoji : lisibles et nettes à toutes tailles).
+import { ICONES } from "../lib/categories";
+
 const base = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true };
 
 export const IcRoute = (p) => (<svg width="24" height="24" viewBox="0 0 24 24" {...base} {...p}><path d="M4 20l5-14 5 10 6-6" /></svg>);
@@ -13,3 +15,9 @@ export const IcEpingle = (p) => (<svg width="22" height="22" viewBox="0 0 24 24"
 export const IcChevron = (p) => (<svg width="20" height="20" viewBox="0 0 24 24" {...base} {...p}><path d="M9 18l6-6-6-6" /></svg>);
 export const IcDrapeau = (p) => (<svg width="18" height="18" viewBox="0 0 24 24" {...base} {...p}><path d="M4 22V4a1 1 0 0 1 1-1h11l-1 4 1 4H5" /></svg>);
 export const IcPetitPlay = (p) => (<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...p}><path d="M7 5v14l12-7z" /></svg>);
+
+/** Pictogramme de catégorie fine (clé de lib/categories.js). */
+export const IcCategorie = ({ cle, taille = 18, ...p }) => {
+  const ic = ICONES[cle] || ICONES.autre;
+  return (<svg width={taille} height={taille} viewBox="0 0 24 24" {...base} {...p}><title>{ic.label}</title><path d={ic.d} /></svg>);
+};

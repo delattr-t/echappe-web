@@ -2,6 +2,10 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 1.3.0 — 3 décembre 2026
+- Pictogrammes par catégorie (château, église, lac, rivière, forêt, parc, musée, gare, moulin, pont, village…) sur les marqueurs de la carte et dans la liste « Autour ».
+- Catégorie fine déduite du titre (lib/categories.js) : le premier mot-clé du titre décide, la famille du catalogue sert de repli.
+
 ## 1.2.1 — 3 décembre 2026
 - Carte : tuiles OpenStreetMap France (Carto exige désormais une clé d'API, fond « API KEY REQUIRED »).
 
