@@ -20,7 +20,7 @@ export default function EcranAutour({ s, versRoute }) {
       {s.reglages.eco ? (
         <div className="carte-off">Carte désactivée par le mode économie de batterie (Réglages).</div>
       ) : (
-        <Carte position={s.position} capRoute={s.capRoute} lieux={lieux} enCoursTitre={s.enCours?.lieu.titre}
+        <Carte position={s.position} capRoute={s.capRoute} lieux={lieux} rayon={s.reglages.rayon} enCoursTitre={s.enCours?.lieu.titre}
           entendus={s.entendus} surLieu={(l) => { s.ecouter(l); versRoute(); }} />
       )}
 

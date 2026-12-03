@@ -27,7 +27,7 @@ const STYLE = {
   layers: [{ id: "osm", type: "raster", source: "osm" }],
 };
 
-export default function Carte({ position, capRoute, lieux, enCoursTitre, entendus, surLieu }) {
+export default function Carte({ position, capRoute, lieux, rayon, enCoursTitre, entendus, surLieu }) {
   const conteneur = useRef(null);
   const carte = useRef(null);
   const marqueurs = useRef(new Map());
@@ -68,7 +68,7 @@ export default function Carte({ position, capRoute, lieux, enCoursTitre, entendu
     moi.current.setLngLat([position.lng, position.lat]);
     if (!moi.current._map) moi.current.addTo(c);
     // zone de déclenchement : un lieu se lance dès que son point entre dans ce cercle
-    const zone = cercleGeoJSON(position, RAYON_DEFAUT_M);
+    const zone = cercleGeoJSON(position, rayon || RAYON_DEFAUT_M);
     const poser = () => {
       const src = c.getSource("zone");
       if (src) { src.setData(zone); return; }
@@ -81,7 +81,7 @@ export default function Carte({ position, capRoute, lieux, enCoursTitre, entendu
     const fleche = moi.current.getElement().querySelector(".fleche");
     if (fleche) fleche.style.opacity = capRoute == null ? 0 : 1;
     c.easeTo({ center: [position.lng, position.lat], duration: 600 });
-  }, [position, capRoute]);
+  }, [position, capRoute, rayon]);
 
   // lieux
   useEffect(() => {
