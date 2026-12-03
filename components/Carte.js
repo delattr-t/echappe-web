@@ -4,6 +4,8 @@
 import { useEffect, useRef } from "react";
 import { categorieFine, svgMedaille } from "../lib/categories";
 import { RAYON_DEFAUT_M } from "../lib/useSortie";
+import { ICONES } from "../lib/categories";
+import { formatDist, distM } from "../lib/geo";
 
 // Fond OpenStreetMap en tuiles images : aucun style tiers à interpréter, rien ne peut casser.
 const STYLE = {
@@ -34,6 +36,8 @@ export default function Carte({ position, capRoute, lieux, rayon, enCoursTitre, 
   const moi = useRef(null);
   const lib = useRef(null);
   const zone = useRef(null);  // marqueur HTML du cercle de déclenchement
+  const bulle = useRef(null); // bulle ouverte sur une médaille
+  const positionRef = useRef(position);
   const rayonRef = useRef(rayon || RAYON_DEFAUT_M);
 
   // création
@@ -84,6 +88,7 @@ export default function Carte({ position, capRoute, lieux, rayon, enCoursTitre, 
 
   // position et cap
   useEffect(() => {
+    positionRef.current = position;
     const c = carte.current;
     if (!c || !position || !moi.current) return;
     moi.current.setLngLat([position.lng, position.lat]);
@@ -114,8 +119,23 @@ export default function Carte({ position, capRoute, lieux, rayon, enCoursTitre, 
         const el = document.createElement("button");
         el.className = "lieu-pt";
         el.innerHTML = svgMedaille(categorieFine(l), 30, "m" + (compteur.current++));
-        el.setAttribute("aria-label", `Écouter ${l.nom || l.titre}`);
-        el.addEventListener("click", (e) => { e.stopPropagation(); surLieu(l); });
+        el.setAttribute("aria-label", l.nom || l.titre);
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          // bulle : nom, catégorie, commune, distance, bouton Écouter
+          bulle.current?.remove();
+          const cat = ICONES[categorieFine(l)]?.label || "";
+          const p = positionRef.current;
+          const d = p ? formatDist(distM(p, l)) : null;
+          const b = document.createElement("div");
+          b.className = "bulle-lieu";
+          b.innerHTML = `<strong></strong><small></small><button class="bouton or petit">Écouter</button>`;
+          b.querySelector("strong").textContent = l.nom || l.titre;
+          b.querySelector("small").textContent = [cat, l.commune, d ? `à ${d}` : null].filter(Boolean).join(" · ");
+          b.querySelector("button").addEventListener("click", () => { bulle.current?.remove(); surLieu(l); });
+          bulle.current = new maplibre.Popup({ offset: 18, closeButton: false, maxWidth: "260px" })
+            .setLngLat([l.lng, l.lat]).setDOMContent(b).addTo(c);
+        });
         m = new maplibre.Marker({ element: el }).setLngLat([l.lng, l.lat]).addTo(c);
         marqueurs.current.set(l.titre, m);
       }

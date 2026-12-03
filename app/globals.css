@@ -138,3 +138,15 @@ nav.onglets button[aria-current="page"]{color:var(--or)}
 .moi .point{position:absolute;left:13px;top:13px;width:14px;height:14px;border-radius:50%;background:var(--vert);border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.4)}
 .moi .fleche{position:absolute;left:14px;top:-2px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:12px solid var(--vert)}
 .carte-off{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--carte-2);border:1px dashed var(--bord-2);font-size:13px;color:var(--gris-2)}
+
+/* bulle au-dessus d'une médaille */
+.carte .maplibregl-popup{z-index:3}
+.carte .maplibregl-popup-content{background:#141413!important;color:var(--creme);border-radius:12px;padding:10px 12px;box-shadow:0 4px 16px rgba(0,0,0,.6);font-family:inherit}
+.carte .maplibregl-popup-anchor-top .maplibregl-popup-tip,.carte .maplibregl-popup-anchor-top-left .maplibregl-popup-tip,.carte .maplibregl-popup-anchor-top-right .maplibregl-popup-tip{border-bottom-color:#141413!important}
+.carte .maplibregl-popup-anchor-bottom .maplibregl-popup-tip,.carte .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,.carte .maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip{border-top-color:#141413!important}
+.carte .maplibregl-popup-anchor-left .maplibregl-popup-tip{border-right-color:#141413!important}
+.carte .maplibregl-popup-anchor-right .maplibregl-popup-tip{border-left-color:#141413!important}
+.bulle-lieu{display:flex;flex-direction:column;gap:4px}
+.bulle-lieu strong{font-size:15px;line-height:1.2}
+.bulle-lieu small{color:var(--gris);font-size:12px}
+.bulle-lieu .bouton.petit{margin-top:6px;height:38px;padding:0 14px;font-size:14px;width:auto;align-self:flex-start}
