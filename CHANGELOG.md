@@ -2,6 +2,10 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 1.6.0 — 4 décembre 2026
+- « Continuer l'histoire » : après un Flash, la voix propose le récit plus long du même lieu (« La suite de l'histoire ? Bouton suivant. ») ; grand bouton sur l'écran Route, ou bouton suivant de la télécommande/casque. L'offre dure 90 s ou jusqu'au récit suivant. Réglage « Proposer la suite de l'histoire ».
+- Script v2.20 : `--depuis-base` (ajoute un niveau au catalogue sans Wikipédia), niveau Récit réservé aux fiches riches (richesse ≥ 2).
+
 ## 1.5.0 — 4 décembre 2026
 - Carte et liste Autour : les lieux dans un rayon de 12 km (250 max) s'affichent, en version légère (nom, commune, position, catégorie — ~16 Ko, rechargés tous les 2,5 km). Le moteur de récit garde ses 3 km avec textes complets.
 - « Écouter » un lieu lointain charge son récit à la demande (`/api/place`).
