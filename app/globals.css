@@ -127,7 +127,7 @@ nav.onglets button[aria-current="page"]{color:var(--or)}
 @media (prefers-reduced-motion:reduce){.lecture .ondes span.lu{animation:none}.barre>div{transition:none}}
 
 /* ---------------------------------------------------------------- carte */
-.carte{margin-top:16px;height:260px;border-radius:18px;overflow:hidden;border:1px solid var(--bord);background:var(--carte-2)}
+.carte{position:relative;margin-top:16px;height:260px;border-radius:18px;overflow:hidden;border:1px solid var(--bord);background:var(--carte-2)}
 .carte .maplibregl-ctrl-attrib{font-size:10px;background:rgba(0,0,0,.6);color:var(--gris-2)}
 .carte .maplibregl-ctrl-attrib a{color:var(--gris-2)}
 .zone{z-index:0;border-radius:50%;border:2px dashed rgba(232,185,49,.9);background:rgba(232,185,49,.08);pointer-events:none;box-sizing:border-box}
@@ -158,3 +158,14 @@ nav.onglets button[aria-current="page"]{color:var(--or)}
 
 .champ{width:120px;height:40px;border-radius:10px;border:1px solid #3a3a38;background:#1b1b1a;color:var(--creme);padding:0 10px;font-size:15px;font-family:inherit}
 .champ:focus{outline:2px solid var(--or);border-color:transparent}
+
+/* trace de la sortie et mini-carte */
+.carte .trace{position:absolute;inset:0;pointer-events:none;z-index:1}
+.carte .maplibregl-marker{z-index:2}
+.carte .zone{z-index:1}
+.carte .moi{z-index:3}
+.carte.compacte{margin-top:0;height:170px;border-radius:14px;pointer-events:none}
+.mini-carte{display:block;width:100%;padding:0;border:0;background:none;margin:14px 0 0;cursor:pointer;text-align:left}
+.carte.compacte .lieu-pt{width:22px;height:22px}
+.carte.compacte .lieu-pt.en-cours{width:30px;height:30px}
+.carte.compacte .maplibregl-ctrl-attrib{display:none}

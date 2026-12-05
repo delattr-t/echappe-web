@@ -32,7 +32,7 @@ const STYLE = {
   }],
 };
 
-export default function Carte({ position, capRoute, lieux, rayon, enCoursTitre, entendus, surLieu }) {
+export default function Carte({ position, capRoute, lieux, rayon, enCoursTitre, entendus, surLieu, trace, compact = false }) {
   const conteneur = useRef(null);
   const carte = useRef(null);
   const marqueurs = useRef(new Map());
@@ -43,6 +43,33 @@ export default function Carte({ position, capRoute, lieux, rayon, enCoursTitre, 
   const bulle = useRef(null); // bulle ouverte sur une médaille
   const positionRef = useRef(position);
   const rayonRef = useRef(rayon || RAYON_DEFAUT_M);
+  const toile = useRef(null);     // calque canvas de la trace
+  const traceRef = useRef(trace || []);
+  const suivre = useRef(true);    // en mode compact, la carte reste centrée sur la position
+
+  // dessine la trace de la sortie sur le calque (projection MapLibre → pixels)
+  function dessinerTrace() {
+    const c = carte.current, cv = toile.current;
+    if (!c || !cv) return;
+    const { width, height } = c.getContainer().getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    if (cv.width !== Math.round(width * dpr) || cv.height !== Math.round(height * dpr)) {
+      cv.width = Math.round(width * dpr); cv.height = Math.round(height * dpr);
+      cv.style.width = `${width}px`; cv.style.height = `${height}px`;
+    }
+    const ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    const pts = traceRef.current;
+    if (!pts || pts.length < 2) return;
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    // liseré sombre puis trait doré
+    for (const [larg, coul] of [[6, "rgba(0,0,0,.45)"], [3.5, "#E8B931"]]) {
+      ctx.beginPath();
+      pts.forEach((pt, i) => { const q = c.project([pt.lng, pt.lat]); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); });
+      ctx.lineWidth = larg; ctx.strokeStyle = coul; ctx.stroke();
+    }
+  }
 
   // création
   useEffect(() => {
@@ -56,12 +83,20 @@ export default function Carte({ position, capRoute, lieux, rayon, enCoursTitre, 
       const centre = position ? [position.lng, position.lat] : [1.95, 48.58];
       if (typeof window !== "undefined") window.__echappeeCarte = null;
       carte.current = new maplibre.Map({
-        container: conteneur.current, style: STYLE, center: centre, zoom: position ? 13 : 10,
+        container: conteneur.current, style: STYLE, center: centre, zoom: position ? (compact ? 14 : 13) : 10,
         attributionControl: { compact: true }, pitchWithRotate: false, dragRotate: false,
+        interactive: !compact,
       });
+      // calque de la trace
+      const cv = document.createElement("canvas");
+      cv.className = "trace";
+      carte.current.getContainer().appendChild(cv);
+      toile.current = cv;
+      carte.current.on("move", dessinerTrace);
+      carte.current.on("resize", dessinerTrace);
       carte.current.on("error", (e) => console.warn("carte :", e?.error?.message || e));
       if (typeof window !== "undefined") window.__echappeeCarte = carte.current; // pour les tests
-      carte.current.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-right");
+      if (!compact) carte.current.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-right");
       // marqueur « vous êtes ici » : point vert + flèche de cap
       const el = document.createElement("div");
       el.className = "moi";
@@ -97,6 +132,7 @@ export default function Carte({ position, capRoute, lieux, rayon, enCoursTitre, 
     if (!c || !position || !moi.current) return;
     moi.current.setLngLat([position.lng, position.lat]);
     if (!moi.current._map) moi.current.addTo(c);
+    if (compact && suivre.current) c.easeTo({ center: [position.lng, position.lat], duration: 600 });
     // cercle de déclenchement, centré sur la position, rayon à l'échelle de la carte
     if (zone.current) {
       rayonRef.current = rayon || RAYON_DEFAUT_M;
@@ -151,5 +187,8 @@ export default function Carte({ position, capRoute, lieux, rayon, enCoursTitre, 
     for (const [t, m] of marqueurs.current) if (!vus.has(t)) { m.remove(); marqueurs.current.delete(t); }
   }, [lieux, enCoursTitre, entendus, surLieu]);
 
-  return <div ref={conteneur} className="carte" role="region" aria-label="Carte des lieux proches" />;
+  // trace
+  useEffect(() => { traceRef.current = trace || []; dessinerTrace(); }, [trace]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return <div ref={conteneur} className={"carte" + (compact ? " compacte" : "")} role="region" aria-label={compact ? "Mini-carte du parcours" : "Carte des lieux proches"} />;
 }
