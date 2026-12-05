@@ -169,3 +169,7 @@ nav.onglets button[aria-current="page"]{color:var(--or)}
 .carte.compacte .lieu-pt{width:22px;height:22px}
 .carte.compacte .lieu-pt.en-cours{width:30px;height:30px}
 .carte.compacte .maplibregl-ctrl-attrib{display:none}
+
+.voix-choix{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.voix-choix .champ{width:170px;max-width:45vw;text-overflow:ellipsis}
+.petit-bouton{height:36px;width:auto;padding:0 14px;font-size:14px;background:#2a2a28;color:var(--creme)}

@@ -2,6 +2,9 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 1.9.0 — 5 décembre 2026
+- Voix : choix de la voix de synthèse dans Réglages (voix françaises du téléphone classées, les voix « en ligne » d'abord), bouton Essayer. Par défaut, la meilleure voix disponible (Google français en ligne sur Android).
+
 ## 1.8.0 — 5 décembre 2026
 - Parcours : la trace de la sortie (un point tous les 25 m, conservée si l'appli se recharge) est dessinée en doré sur la carte Autour et sur une **mini-carte** de l'écran Route, qui suit la position ; les médailles entendues restent grisées derrière, les prochaines devant. Trace sur un calque HTML (canvas), indépendante du worker MapLibre. Mini-carte coupée en mode économie.
 
