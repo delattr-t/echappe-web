@@ -155,3 +155,6 @@ nav.onglets button[aria-current="page"]{color:var(--or)}
 .bulle-lieu strong{font-size:15px;line-height:1.2}
 .bulle-lieu small{color:var(--gris);font-size:12px}
 .bulle-lieu .bouton.petit{margin-top:6px;height:38px;padding:0 14px;font-size:14px;width:auto;align-self:flex-start}
+
+.champ{width:120px;height:40px;border-radius:10px;border:1px solid #3a3a38;background:#1b1b1a;color:var(--creme);padding:0 10px;font-size:15px;font-family:inherit}
+.champ:focus{outline:2px solid var(--or);border-color:transparent}

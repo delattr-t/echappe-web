@@ -4,6 +4,7 @@ Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur l
 
 ## 1.7.0 — 5 décembre 2026
 - Transitions réécrites (`lib/transitions.js`, remplace `liaisons.js`) : entrée dans une commune, enchaînement par familles de lieux (sacré, château, village, nature, eau, culture, technique), distance ou temps depuis le dernier récit, long silence, premier récit de la sortie. Jamais deux fois la même formule dans une sortie, au plus deux idées et douze mots, et le silence une fois sur trois plutôt que de meubler.
+- Message de bienvenue au départ (« Bienvenue sur Échappée… je suis Léa, et aujourd'hui nous traversons les Yvelines. Bonne route. ») ; département trouvé via geo.api.gouv.fr ; nom de la voix et activation dans Réglages ; les récits attendent la fin du message.
 - Annonces du prochain lieu plus variées, avec sa nature (« Prochaine histoire dans 1,2 km, un château. »).
 
 ## 1.6.0 — 4 décembre 2026
