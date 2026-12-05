@@ -1,9 +1,20 @@
 "use client";
+import { useEffect, useState } from "react";
+import { voixFrancaises, nomVoix, essayerVoix, voixDisponible } from "../lib/voix";
 import { NIVEAUX } from "../lib/recit";
 import { VERSION, DATE_VERSION } from "../lib/version";
 
 export default function EcranReglages({ s }) {
   const r = s.reglages;
+  const [voix, setVoix] = useState([]);
+  useEffect(() => {
+    if (!voixDisponible()) return;
+    const maj = () => setVoix(voixFrancaises());
+    maj();
+    window.speechSynthesis.addEventListener("voiceschanged", maj);
+    const t = setTimeout(maj, 800);
+    return () => { window.speechSynthesis.removeEventListener("voiceschanged", maj); clearTimeout(t); };
+  }, []);
   return (
     <div>
       <h1 className="page">Réglages</h1>
@@ -50,6 +61,19 @@ export default function EcranReglages({ s }) {
             <small>Après un Flash, la voix propose le récit plus long du même lieu (bouton suivant)</small>
           </div>
           <input id="suite" type="checkbox" checked={r.proposerSuite !== false} onChange={(e) => s.reglerReglages({ proposerSuite: e.target.checked })} />
+        </div>
+        <div className="reglage">
+          <div className="corps">
+            <label htmlFor="voix">Voix</label>
+            <small>{voix.length ? `${voix.length} voix françaises sur ce téléphone · les voix « en ligne » sont plus naturelles` : "Aucune voix française trouvée : installez « Synthèse vocale Google » et une voix fr-FR dans les réglages Android"}</small>
+          </div>
+          <div className="voix-choix">
+            <select id="voix" className="champ" value={r.voix || ""} onChange={(e) => s.reglerReglages({ voix: e.target.value || null })}>
+              <option value="">Automatique{voix[0] ? ` (${nomVoix(voix[0])})` : ""}</option>
+              {voix.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{nomVoix(v)}</option>)}
+            </select>
+            <button type="button" className="bouton petit-bouton" onClick={() => essayerVoix(r.voix)}>Essayer</button>
+          </div>
         </div>
         <div className="reglage">
           <div className="corps">
