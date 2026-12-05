@@ -31,6 +31,21 @@ export default function EcranReglages({ s }) {
         </div>
         <div className="reglage">
           <div className="corps">
+            <label htmlFor="accueil">Message de bienvenue au départ</label>
+            <small>« Bienvenue sur Échappée… je suis {r.narrateur || "votre guide"}, nous traversons les Yvelines »</small>
+          </div>
+          <input id="accueil" type="checkbox" checked={r.accueil !== false} onChange={(e) => s.reglerReglages({ accueil: e.target.checked })} />
+        </div>
+        <div className="reglage">
+          <div className="corps">
+            <label htmlFor="narrateur">Nom de la voix</label>
+            <small>Le prénom que la voix donne au départ</small>
+          </div>
+          <input id="narrateur" type="text" className="champ" value={r.narrateur ?? ""} maxLength={24} placeholder="Léa"
+            onChange={(e) => s.reglerReglages({ narrateur: e.target.value })} />
+        </div>
+        <div className="reglage">
+          <div className="corps">
             <label htmlFor="suite">Proposer la suite de l'histoire</label>
             <small>Après un Flash, la voix propose le récit plus long du même lieu (bouton suivant)</small>
           </div>
