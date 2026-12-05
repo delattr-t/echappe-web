@@ -64,6 +64,13 @@ export default function EcranRoute({ s, versAutour }) {
 
       {suivi || enCours ? (
         <>
+          {s.suite && !s.lecture && (
+            <button className="bouton or suite" onClick={s.continuer}
+              aria-label={`Continuer l'histoire de ${s.suite.lieu.nom || s.suite.lieu.titre}`}>
+              Continuer l'histoire
+              <small>{NIVEAUX.find((n) => n.id === s.suite.niveau)?.nom} · {NIVEAUX.find((n) => n.id === s.suite.niveau)?.duree}</small>
+            </button>
+          )}
           <div className="commandes">
             <button className="rond" onClick={s.reecouter} disabled={!enCours && !s.carnet.length} aria-label="Réécouter">
               <IcReecouter />

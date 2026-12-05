@@ -31,6 +31,13 @@ export default function EcranReglages({ s }) {
         </div>
         <div className="reglage">
           <div className="corps">
+            <label htmlFor="suite">Proposer la suite de l'histoire</label>
+            <small>Après un Flash, la voix propose le récit plus long du même lieu (bouton suivant)</small>
+          </div>
+          <input id="suite" type="checkbox" checked={r.proposerSuite !== false} onChange={(e) => s.reglerReglages({ proposerSuite: e.target.checked })} />
+        </div>
+        <div className="reglage">
+          <div className="corps">
             <label htmlFor="debit">Débit de la voix</label>
             <small>{r.debit < 0.95 ? "Posé" : r.debit > 1.05 ? "Rapide" : "Normal"}</small>
           </div>
