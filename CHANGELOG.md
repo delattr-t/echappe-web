@@ -2,6 +2,9 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 1.8.0 — 5 décembre 2026
+- Parcours : la trace de la sortie (un point tous les 25 m, conservée si l'appli se recharge) est dessinée en doré sur la carte Autour et sur une **mini-carte** de l'écran Route, qui suit la position ; les médailles entendues restent grisées derrière, les prochaines devant. Trace sur un calque HTML (canvas), indépendante du worker MapLibre. Mini-carte coupée en mode économie.
+
 ## 1.7.1 — 5 décembre 2026
 - Message de bienvenue au départ (« Bienvenue sur Échappée… je suis Léa, et aujourd'hui nous traversons les Yvelines. Bonne route. ») ; département trouvé via geo.api.gouv.fr ; nom de la voix et activation dans Réglages ; les récits attendent la fin du message.
 

@@ -1,6 +1,8 @@
 "use client";
 import { formatDist } from "../lib/geo";
 import { NIVEAUX } from "../lib/recit";
+import dynamic from "next/dynamic";
+const Carte = dynamic(() => import("./Carte"), { ssr: false });
 import { IcReecouter, IcPasser, IcPause, IcLecture, IcEpingle, IcChevron } from "./Icones";
 
 const ONDES = [18,30,44,26,40,34,20,46,38,34,24,40,44,28,16,36,42,30,22,44,40,32,20,42,36,26,44,30,18,40];
@@ -43,6 +45,12 @@ export default function EcranRoute({ s, versAutour }) {
           </>
         )}
 
+        {suivi && s.position && !s.reglages.eco && (
+          <button className="mini-carte" onClick={versAutour} aria-label="Voir la carte">
+            <Carte compact position={s.position} capRoute={s.capRoute} lieux={s.lieuxCarte.slice(0, 60)} rayon={s.reglages.rayon}
+              trace={s.trace} enCoursTitre={s.enCours?.lieu.titre} entendus={s.entendus} surLieu={() => {}} />
+          </button>
+        )}
         {aVenir && (
           <button className="carte-avenir" onClick={versAutour}>
             <IcEpingle style={{ color: "var(--or)" }} />
