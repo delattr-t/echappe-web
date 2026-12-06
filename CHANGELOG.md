@@ -2,6 +2,9 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 1.9.1 — 6 décembre 2026
+- La voix annonce toujours le nom du lieu avant le récit (« À votre droite, le château d'Agnou. En 1570… »), avec l'article qui convient (« l'église Saint-Lubin », « la forêt de Rambouillet », « Davron »), sauf si le récit commence déjà par ce nom.
+
 ## 1.9.0 — 5 décembre 2026
 - Voix : choix de la voix de synthèse dans Réglages (voix françaises du téléphone classées, les voix « en ligne » d'abord), bouton Essayer. Par défaut, la meilleure voix disponible (Google français en ligne sur Android).
 
