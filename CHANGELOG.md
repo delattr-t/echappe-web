@@ -2,6 +2,10 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 2.0.0 — 7 décembre 2026
+- Nouvel écran Route : les onglets Route et Autour fusionnent. En haut, le choix du niveau (Flash · Récit · Passion) ; au centre, la scène du récit avec les commandes ; en dessous, la carte et la liste « Autour de vous ». Trois onglets : Route, Carnet, Réglages.
+- Scène redessinée (carte sombre à dégradé, halo doré pendant la lecture, médaille du lieu dans le titre) ; lignes de la liste avec la médaille, la distance en chiffres Fraunces et l'état.
+
 ## 1.9.1 — 6 décembre 2026
 - La voix annonce toujours le nom du lieu avant le récit (« À votre droite, le château d'Agnou. En 1570… »), avec l'article qui convient (« l'église Saint-Lubin », « la forêt de Rambouillet », « Davron »), sauf si le récit commence déjà par ce nom.
 

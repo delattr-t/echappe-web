@@ -3,14 +3,12 @@
 import { useEffect, useState } from "react";
 import { useSortie } from "../lib/useSortie";
 import EcranRoute from "../components/EcranRoute";
-import EcranAutour from "../components/EcranAutour";
 import EcranCarnet from "../components/EcranCarnet";
 import EcranReglages from "../components/EcranReglages";
-import { IcRoute, IcAutour, IcCarnet, IcReglages } from "../components/Icones";
+import { IcRoute, IcCarnet, IcReglages } from "../components/Icones";
 
 const ONGLETS = [
   { id: "route", nom: "Route", Icone: IcRoute },
-  { id: "autour", nom: "Autour", Icone: IcAutour },
   { id: "carnet", nom: "Carnet", Icone: IcCarnet },
   { id: "reglages", nom: "Réglages", Icone: IcReglages },
 ];
@@ -38,8 +36,7 @@ export default function Accueil() {
         </header>
 
         <div style={{ marginTop: onglet === "route" ? 0 : 18, flex: 1, display: "flex", flexDirection: "column" }}>
-          {onglet === "route" && <EcranRoute s={s} versAutour={() => setOnglet("autour")} />}
-          {onglet === "autour" && <EcranAutour s={s} versRoute={() => setOnglet("route")} />}
+          {onglet === "route" && <EcranRoute s={s} />}
           {onglet === "carnet" && <EcranCarnet s={s} versRoute={() => setOnglet("route")} />}
           {onglet === "reglages" && <EcranReglages s={s} />}
         </div>
