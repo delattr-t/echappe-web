@@ -2,6 +2,9 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 2.2.1 — 8 décembre 2026
+- La bienvenue est dite par le conteur dès le départ (adresse des MP3 connue d'avance, briques de bienvenue préchargées avant de parler).
+
 ## 2.2.0 — 8 décembre 2026
 - **Tout dans la voix du conteur** : les amorces de côté, le nom de chaque lieu, les transitions, les annonces du prochain lieu, la proposition de suite et le message de bienvenue sont des « briques » enregistrées (MP3 sur R2 sous `briques/`), enchaînées avant le récit. Une brique absente est dite par la synthèse. Les formules à chiffres (distances, minutes) sont remplacées par des formules fixes.
 - Cinq messages de bienvenue tirés au sort. Fluidité : phrases fixes et noms des 12 lieux proches préchargés, brique suivante chargée pendant la lecture, 80 ms entre deux briques ; le service worker garde tous les MP3 du conteur en cache (briques pour toujours, 400 derniers récits), donc zéro réseau sur ce qu'on a déjà entendu.
