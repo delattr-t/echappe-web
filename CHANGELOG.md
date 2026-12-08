@@ -3,6 +3,7 @@
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
 ## 2.2.1 — 8 décembre 2026
+- Réglages : choix du **narrateur** — Julien (voix enregistrée, par défaut) ou Léa (synthèse du téléphone) ; c'est ce prénom que la voix donne au départ. Remplace « Voix du conteur » et « Nom de la voix ».
 - La bienvenue est dite par le conteur dès le départ (adresse des MP3 connue d'avance, briques de bienvenue préchargées avant de parler).
 
 ## 2.2.0 — 8 décembre 2026
