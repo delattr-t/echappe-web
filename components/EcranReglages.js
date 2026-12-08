@@ -64,8 +64,15 @@ export default function EcranReglages({ s }) {
         </div>
         <div className="reglage">
           <div className="corps">
-            <label htmlFor="voix">Voix</label>
-            <small>{voix.length ? `${voix.length} voix françaises sur ce téléphone · les voix « en ligne » sont plus naturelles` : "Aucune voix française trouvée : installez « Synthèse vocale Google » et une voix fr-FR dans les réglages Android"}</small>
+            <label htmlFor="conteur">Voix du conteur</label>
+            <small>Récits enregistrés avec la voix d'Échappée (téléchargés en roulant, ~200 Ko par lieu). Décoché : la voix du téléphone lit tout.</small>
+          </div>
+          <input id="conteur" type="checkbox" checked={r.voixConteur !== false} onChange={(e) => s.reglerReglages({ voixConteur: e.target.checked })} />
+        </div>
+        <div className="reglage">
+          <div className="corps">
+            <label htmlFor="voix">Voix du téléphone</label>
+            <small>{voix.length ? `${voix.length} voix françaises sur ce téléphone · les voix « en ligne » sont plus naturelles · sert aux annonces et en secours` : "Aucune voix française trouvée : installez « Synthèse vocale Google » et une voix fr-FR dans les réglages Android"}</small>
           </div>
           <div className="voix-choix">
             <select id="voix" className="champ" value={r.voix || ""} onChange={(e) => s.reglerReglages({ voix: e.target.value || null })}>
