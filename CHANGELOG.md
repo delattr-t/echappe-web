@@ -2,6 +2,9 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 2.1.0 — 8 décembre 2026
+- **Voix du conteur** : quand un récit a un enregistrement (`audio_url`, MP3 sur Cloudflare R2), l'app le joue à la place de la synthèse. La transition, le côté et le nom du lieu restent dits par la voix du téléphone, puis le conteur enchaîne. Pause, reprise, passer, télécommande et progression fonctionnent sur le MP3 ; si le fichier ne charge pas, la synthèse lit le texte. Les MP3 des 12 lieux les plus proches sont mis en cache à l'avance. Réglage « Voix du conteur » pour revenir à la synthèse seule.
+
 ## 2.0.0 — 7 décembre 2026
 - Nouvel écran Route : les onglets Route et Autour fusionnent. En haut, le choix du niveau (Flash · Récit · Passion) ; au centre, la scène du récit avec les commandes ; en dessous, la carte et la liste « Autour de vous ». Trois onglets : Route, Carnet, Réglages.
 - Scène redessinée (carte sombre à dégradé, halo doré pendant la lecture, médaille du lieu dans le titre) ; lignes de la liste avec la médaille, la distance en chiffres Fraunces et l'état.
