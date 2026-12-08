@@ -2,6 +2,11 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 2.2.0 — 8 décembre 2026
+- **Tout dans la voix du conteur** : les amorces de côté, le nom de chaque lieu, les transitions, les annonces du prochain lieu, la proposition de suite et le message de bienvenue sont des « briques » enregistrées (MP3 sur R2 sous `briques/`), enchaînées avant le récit. Une brique absente est dite par la synthèse. Les formules à chiffres (distances, minutes) sont remplacées par des formules fixes.
+- Cinq messages de bienvenue tirés au sort. Fluidité : phrases fixes et noms des 12 lieux proches préchargés, brique suivante chargée pendant la lecture, 80 ms entre deux briques ; le service worker garde tous les MP3 du conteur en cache (briques pour toujours, 400 derniers récits), donc zéro réseau sur ce qu'on a déjà entendu.
+- Scripts : `voix.py --lot NOM --briques briques.json` produit les briques ; `envoi_audio.py --briques` les envoie.
+
 ## 2.1.0 — 8 décembre 2026
 - **Voix du conteur** : quand un récit a un enregistrement (`audio_url`, MP3 sur Cloudflare R2), l'app le joue à la place de la synthèse. La transition, le côté et le nom du lieu restent dits par la voix du téléphone, puis le conteur enchaîne. Pause, reprise, passer, télécommande et progression fonctionnent sur le MP3 ; si le fichier ne charge pas, la synthèse lit le texte. Les MP3 des 12 lieux les plus proches sont mis en cache à l'avance. Réglage « Voix du conteur » pour revenir à la synthèse seule.
 
