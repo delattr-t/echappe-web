@@ -93,7 +93,7 @@ export default function EcranReglages({ s }) {
         <div className="reglage">
           <div className="corps">
             <label htmlFor="rayon">Rayon de déclenchement</label>
-            <small>{r.rayon >= 1000 ? `${(r.rayon / 1000).toFixed(1)} km` : `${r.rayon} m`} · un lieu se lance quand il entre dans ce cercle</small>
+            <small>{r.rayon >= 1000 ? `${(r.rayon / 1000).toFixed(1)} km` : `${r.rayon} m`} en campagne · en ville, les lieux ont un rayon plus court et seuls les lieux importants se lancent d'eux-mêmes</small>
           </div>
           <input id="rayon" type="range" min="200" max="1500" step="50" value={r.rayon || 450}
             onChange={(e) => s.reglerReglages({ rayon: parseInt(e.target.value, 10) })} />
