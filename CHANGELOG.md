@@ -2,6 +2,9 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 2.2.2 — 12 décembre 2026
+- Dix secondes de respiration entre deux récits qui s'enchaînent (au lieu d'une seconde et demie) — retour de la sortie du 12 décembre.
+
 ## 2.2.1 — 8 décembre 2026
 - La bienvenue est dite par le conteur dès le départ (adresse des MP3 connue d'avance, briques de bienvenue préchargées avant de parler).
 
