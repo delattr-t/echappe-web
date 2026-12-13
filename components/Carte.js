@@ -115,11 +115,23 @@ export default function Carte({ position, capRoute, lieux, rayon, enCoursTitre, 
         z.style.width = z.style.height = `${px}px`;
       };
       zone.current.dimensionner = dimensionner;
+      // zoom tel que le cercle occupe au plus 55 % du petit côté de la carte (il ne déborde jamais)
+      zone.current.cadrer = (animer = true) => {
+        const c = carte.current, pos = zone.current?.getLngLat();
+        if (!c || !pos) return;
+        const cote = Math.min(c.getContainer().clientWidth || 320, c.getContainer().clientHeight || 260);
+        const voulu = Math.min(16.5, Math.log2((156543.03 * Math.cos((pos.lat * Math.PI) / 180) * 0.55 * cote) / (2 * rayonRef.current)));
+        zone.current.zoomVoulu = voulu;
+        if (animer) c.easeTo({ center: [pos.lng, pos.lat], zoom: voulu, duration: 500 }); else c.jumpTo({ center: [pos.lng, pos.lat], zoom: voulu });
+        dimensionner();
+      };
       carte.current.on("zoom", dimensionner);
+      carte.current.on("wheel", () => { if (zone.current) zone.current.zoomVoulu = null; });
+      carte.current.on("touchstart", () => { if (zone.current) zone.current.zoomVoulu = null; });
       if (position) {
         moi.current.setLngLat(centre).addTo(carte.current);
         zone.current.setLngLat(centre).addTo(carte.current);
-        dimensionner();
+        zone.current.cadrer(false);
       }
     })();
     return () => { annule = true; carte.current?.remove(); carte.current = null; marqueurs.current.clear(); };
@@ -134,16 +146,28 @@ export default function Carte({ position, capRoute, lieux, rayon, enCoursTitre, 
     if (!moi.current._map) moi.current.addTo(c);
     if (compact && suivre.current) c.easeTo({ center: [position.lng, position.lat], duration: 600 });
     // cercle de déclenchement, centré sur la position, rayon à l'échelle de la carte
+    let cadre = false;
     if (zone.current) {
+      const premier = !zone.current._map, change = rayonRef.current !== (rayon || RAYON_DEFAUT_M);
       rayonRef.current = rayon || RAYON_DEFAUT_M;
       zone.current.setLngLat([position.lng, position.lat]);
-      if (!zone.current._map) zone.current.addTo(c);
-      zone.current.dimensionner();
+      if (premier) zone.current.addTo(c);
+      if (premier) { zone.current.cadrer(false); cadre = true; }
+      else if (change) {
+        // on voit le cercle grandir ou rétrécir à zoom constant ; la carte ne se recadre que s'il déborde ou devient minuscule
+        zone.current.dimensionner();
+        const el = zone.current.getElement(), cote = Math.min(c.getContainer().clientWidth || 320, c.getContainer().clientHeight || 260);
+        const px = parseFloat(el.style.width) || 0;
+        if (px > 0.9 * cote || px < 0.12 * cote) { zone.current.cadrer(true); cadre = true; }
+      } else zone.current.dimensionner();
     }
     moi.current.setRotation(capRoute ?? 0);
     const fleche = moi.current.getElement().querySelector(".fleche");
     if (fleche) fleche.style.opacity = capRoute == null ? 0 : 1;
-    c.easeTo({ center: [position.lng, position.lat], duration: 600 });
+    if (!cadre) {  // sinon cadrer() a déjà centré (et zoomé) ; un zoom encore en cours est poursuivi, pas interrompu
+      const z = zone.current?.zoomVoulu;
+      c.easeTo({ center: [position.lng, position.lat], duration: 600, ...(c.isMoving() && z != null ? { zoom: z } : {}) });
+    }
   }, [position, capRoute, rayon]);
 
   // lieux

@@ -2,6 +2,9 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 2.3.1 — 13 décembre 2026
+- **Rayon sur la carte** : la commande − / + du rayon de déclenchement est sur l'écran Route, posée sur la carte ; le cercle grandit ou rétrécit sous les yeux. Au départ la carte se cadre pour que le cercle tienne dedans ; elle ne se recadre ensuite que s'il déborde ou devient minuscule. Le curseur quitte les Réglages.
+
 ## 2.3.0 — 12 décembre 2026
 - **Villes et zones denses** : chaque lieu a son rayon de déclenchement en base selon sa densité (120 m pour un hôtel particulier de Versailles, 450 m pour un village) ; le réglage « rayon » devient celui de la campagne et met les autres à l'échelle. Chaque lieu a une importance (1 détail, 2 ordinaire, 3 majeur) ; quand trois lieux ou plus attendent en même temps, seuls les importants se lancent d'eux-mêmes, et un détail ne s'enchaîne pas moins de 30 s après un récit. Les lieux écartés restent sur la carte, à écouter d'un toucher.
 - Base : colonnes `importance` et `voisins_500m`, fonction `recalculer_densite()` (à relancer après l'ajout d'un département), RPC qui renvoient `importance`.
