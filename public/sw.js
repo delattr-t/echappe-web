@@ -1,7 +1,7 @@
 // Service worker : rend l'app installable et utilisable avec une couverture réseau faible.
 // - pages et API : réseau d'abord (toujours la dernière version), cache en secours ;
 // - fichiers statiques versionnés de Next (/_next/static) : cache d'abord.
-const CACHE = "echappee-v3";
+const CACHE = "echappee-v4";
 const AUDIO = "echappee-audio-v1"; // MP3 du conteur (R2) : cache d'abord, jamais expirés côté serveur
 const SHELL = ["/", "/manifest.json", "/icons/icon-192.png"];
 
@@ -33,7 +33,10 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(caches.open(AUDIO).then(async (c) => {
       const hit = await c.match(req);
       if (hit) return hit;
-      const r = await fetch(req);
+      // toujours en CORS : la réponse en cache garde ses en-têtes et peut passer par la scène sonore (Web Audio)
+      let r;
+      try { r = await fetch(new Request(req.url, { mode: "cors", credentials: "omit" })); }
+      catch (_) { r = await fetch(req); }
       if (r.ok) {
         c.put(req, r.clone()).catch(() => {});
         // on garde toutes les briques (petites), et au plus 400 récits (~80 Mo)
