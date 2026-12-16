@@ -7,6 +7,8 @@ import dynamic from "next/dynamic";
 const Carte = dynamic(() => import("./Carte"), { ssr: false, loading: () => <div className="carte" /> });
 import { IcReecouter, IcPasser, IcPause, IcLecture, IcCategorie } from "./Icones";
 
+const RAYONS = [150, 200, 250, 300, 350, 400, 450, 500, 600, 700, 800, 1000, 1200, 1500];
+const fmtRayon = (m) => (m >= 1000 ? `${(m / 1000).toFixed(1).replace(".0", "")} km` : `${m} m`);
 const ONDES = [18,30,44,26,40,34,20,46,38,34,24,40,44,28,16,36,42,30,22,44,40,32,20,42,36,26,44,30,18,40];
 const COTE = { droite: "sur votre droite", gauche: "sur votre gauche", devant: "droit devant" };
 
@@ -21,6 +23,12 @@ export default function EcranRoute({ s }) {
   const liste = tous.slice(0, 60);
 
   const ecouter = (l) => { s.ecouter(l); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const rayon = r.rayon || 450;
+  const regler = (sens) => {
+    const i = RAYONS.findIndex((v) => v >= rayon);
+    const j = Math.min(RAYONS.length - 1, Math.max(0, (i < 0 ? RAYONS.length - 1 : i) + sens));
+    s.reglerReglages({ rayon: RAYONS[j] });
+  };
 
   return (
     <div className={`route ${s.lecture ? "lecture" : ""}`}>
@@ -118,8 +126,15 @@ export default function EcranRoute({ s }) {
           {r.eco ? (
             <div className="carte-off">Carte désactivée par le mode économie de batterie (Réglages).</div>
           ) : (
-            <Carte position={s.position} capRoute={s.capRoute} lieux={tous} rayon={r.rayon} trace={s.trace}
-              enCoursTitre={enCours?.lieu.titre} entendus={s.entendus} surLieu={ecouter} />
+            <div className="carte-cadre">
+              <Carte position={s.position} capRoute={s.capRoute} lieux={tous} rayon={rayon} trace={s.trace}
+                enCoursTitre={enCours?.lieu.titre} entendus={s.entendus} surLieu={ecouter} />
+              <div className="rayon" role="group" aria-label="Rayon de déclenchement">
+                <button onClick={() => regler(-1)} disabled={rayon <= RAYONS[0]} aria-label="Réduire le rayon">−</button>
+                <span><small>Rayon</small><b>{fmtRayon(rayon)}</b></span>
+                <button onClick={() => regler(1)} disabled={rayon >= RAYONS[RAYONS.length - 1]} aria-label="Agrandir le rayon">+</button>
+              </div>
+            </div>
           )}
           {!liste.length && (
             <p className="vide">Aucun lieu raconté à moins de 12 km. Le catalogue couvre pour l'instant les Yvelines et quelques lieux voisins.</p>
