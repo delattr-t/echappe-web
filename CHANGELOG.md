@@ -2,6 +2,9 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 2.4.2 — 17 décembre 2026
+- Correctif : avec un point de vue choisi mais sans règle CORS sur R2, tous les audios échouaient (voix de synthèse partout) et le nom du lieu se répétait en boucle. L'appli vérifie maintenant une fois si R2 répond en CORS ; sinon, la voix de Julien joue brute, sans traitement. Une erreur de lecture ne déclenche plus qu'une seule reprise.
+
 ## 2.4.1 — 16 décembre 2026
 - **Rayon sur la carte** : la commande − / + du rayon de déclenchement est sur l'écran Route, posée sur la carte ; le cercle grandit ou rétrécit sous les yeux. Au départ la carte se cadre pour que le cercle tienne dedans ; elle ne se recadre ensuite que s'il déborde ou devient minuscule. Le curseur quitte les Réglages.
 
