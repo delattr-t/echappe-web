@@ -2,6 +2,10 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 2.5.2 — 18 décembre 2026
+- Point de vue : le bruit du transport (pales, moteur, pneus) ne s'entend plus que pendant qu'un audio du conteur joue ; silence complet entre deux histoires et quand la voix du téléphone parle. Il monte en 0,3 s et s'éteint en douceur.
+- Pales de l'hélico ramenées à 6 %.
+
 ## 2.5.1 — 18 décembre 2026
 - Voix : un seul réglage « Voix » — **Julien** (enregistrée, par défaut) ou **Léa** (synthèse du téléphone). Avec Léa, plus aucune brique MP3 : tout est dit par la même voix. Le champ « Nom de la voix » disparaît ; au départ la voix se présente : « Je suis Julien. » / « Je suis Léa. ».
 - La suite d'une histoire (Flash → Récit du même lieu) enchaîne directement, sans redire le nom du lieu ni le côté.
