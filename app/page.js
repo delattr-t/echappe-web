@@ -50,7 +50,7 @@ export default function Accueil() {
         </header>
 
         <div style={{ marginTop: onglet === "route" ? 0 : 18, flex: 1, display: "flex", flexDirection: "column" }}>
-          {onglet === "route" && <EcranRoute s={s} />}
+          {onglet === "route" && <EcranRoute s={s} ouvrirSortie={() => setEtape("sortie")} />}
           {onglet === "carnet" && <EcranCarnet s={s} versRoute={() => setOnglet("route")} />}
           {onglet === "reglages" && <EcranReglages s={s} />}
         </div>

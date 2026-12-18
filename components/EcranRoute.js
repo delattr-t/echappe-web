@@ -5,14 +5,16 @@ import { NIVEAUX, choisirTexte } from "../lib/recit";
 import { categorieFine } from "../lib/categories";
 import dynamic from "next/dynamic";
 const Carte = dynamic(() => import("./Carte"), { ssr: false, loading: () => <div className="carte" /> });
-import { IcReecouter, IcPasser, IcPause, IcLecture, IcCategorie } from "./Icones";
+import { IcReecouter, IcPasser, IcPause, IcLecture, IcCategorie, IcChevron } from "./Icones";
+import { DEPLACEMENTS } from "../lib/deplacements";
+import { POINTS_DE_VUE } from "../lib/scene";
 
 const RAYONS = [150, 200, 250, 300, 350, 400, 450, 500, 600, 700, 800, 1000, 1200, 1500];
 const fmtRayon = (m) => (m >= 1000 ? `${(m / 1000).toFixed(1).replace(".0", "")} km` : `${m} m`);
 const ONDES = [18,30,44,26,40,34,20,46,38,34,24,40,44,28,16,36,42,30,22,44,40,32,20,42,36,26,44,30,18,40];
 const COTE = { droite: "sur votre droite", gauche: "sur votre gauche", devant: "droit devant" };
 
-export default function EcranRoute({ s }) {
+export default function EcranRoute({ s, ouvrirSortie }) {
   const { enCours, aVenir, file, suivi, mode } = s;
   const r = s.reglages;
   const lues = Math.round(s.progression * ONDES.length);
@@ -32,6 +34,11 @@ export default function EcranRoute({ s }) {
 
   return (
     <div className={`route ${s.lecture ? "lecture" : ""}`}>
+      {/* ---- déplacement · conteur : rouvre le choix d'entrée sans couper la sortie */}
+      <button className="bandeau" aria-label="Changer de sortie" onClick={() => ouvrirSortie?.()}>
+        <span>{DEPLACEMENTS.find((d) => d.id === r.deplacement)?.nom || "Vélo"} · {POINTS_DE_VUE.find((p) => p.id === (r.pointDeVue || "aucun"))?.nom}</span>
+        <IcChevron />
+      </button>
       {/* ---- niveau de lecture, toujours accessible */}
       <div className="pilules" role="radiogroup" aria-label="Longueur des récits">
         {NIVEAUX.map((n) => (
