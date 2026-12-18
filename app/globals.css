@@ -207,3 +207,4 @@ nav.onglets button[aria-current="page"]{color:var(--or)}
 .bandeau{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 14px;margin-bottom:10px;border-radius:14px;border:1px solid var(--bord-2);background:var(--carte-2);color:var(--creme);font-size:15px;font-weight:600;cursor:pointer}
 .bandeau svg{color:var(--gris-2)}
 .ecouter:disabled{opacity:.4;cursor:default}
+.niveaux.deux{grid-template-columns:repeat(2,minmax(0,1fr))}
