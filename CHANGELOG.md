@@ -2,6 +2,11 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 2.5.1 — 18 décembre 2026
+- Voix : un seul réglage « Voix » — **Julien** (enregistrée, par défaut) ou **Léa** (synthèse du téléphone). Avec Léa, plus aucune brique MP3 : tout est dit par la même voix. Le champ « Nom de la voix » disparaît ; au départ la voix se présente : « Je suis Julien. » / « Je suis Léa. ».
+- La suite d'une histoire (Flash → Récit du même lieu) enchaîne directement, sans redire le nom du lieu ni le côté.
+- Correctif : si la règle CORS du serveur audio est incomplète (sans l'en-tête Range), les récits de Julien retombaient en synthèse après les briques. La vérification CORS fait maintenant la même requête qu'un lecteur audio, et un fichier refusé en CORS est relu tel quel avant tout repli sur la synthèse.
+
 ## 2.5.0 — 18 décembre 2026
 - Au lancement, l'appli demande comment vous vous déplacez (à pied, vélo, moto, voiture) puis qui vous raconte (voix seule, hélico, moto derrière, dans la roue), avec un bouton « Écouter » de 5 s par conteur. Les réglages en découlent : rayon, longueur des récits, cadence, détails de ville muets en voiture. Un conteur incompatible avec le déplacement retombe sur la voix seule.
 - Les deux choix sont mémorisés ; un bandeau « Vélo · Hélico » en haut de la carte permet de les changer sans couper la sortie.

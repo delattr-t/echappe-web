@@ -33,6 +33,21 @@ export default function EcranReglages({ s }) {
       </div>
 
       <div className="groupe">
+        <span className="surtitre">Voix</span>
+        <div className="niveaux deux" role="radiogroup" aria-label="Voix">
+          <button role="radio" aria-checked={r.voixConteur !== false} onClick={() => s.reglerReglages({ voixConteur: true })}>
+            <strong>Julien</strong><small>voix enregistrée</small>
+          </button>
+          <button role="radio" aria-checked={r.voixConteur === false} onClick={() => s.reglerReglages({ voixConteur: false })}>
+            <strong>Léa</strong><small>voix du téléphone</small>
+          </button>
+        </div>
+        <p className="note">{r.voixConteur === false
+          ? "Léa lit tout avec la synthèse vocale du téléphone, sans rien télécharger."
+          : "Julien : les récits enregistrés, téléchargés en roulant (~200 Ko par lieu). Si un fichier manque, la voix du téléphone prend le relais."}</p>
+      </div>
+
+      <div className="groupe">
         <span className="surtitre">Narration</span>
         <div className="reglage">
           <div className="corps">
@@ -44,17 +59,9 @@ export default function EcranReglages({ s }) {
         <div className="reglage">
           <div className="corps">
             <label htmlFor="accueil">Message de bienvenue au départ</label>
-            <small>« Bienvenue sur Échappée… je suis {r.narrateur || "votre guide"}, nous traversons les Yvelines »</small>
+            <small>« Bienvenue sur Échappée… je suis {r.voixConteur === false ? "Léa" : "Julien"}, nous traversons les Yvelines »</small>
           </div>
           <input id="accueil" type="checkbox" checked={r.accueil !== false} onChange={(e) => s.reglerReglages({ accueil: e.target.checked })} />
-        </div>
-        <div className="reglage">
-          <div className="corps">
-            <label htmlFor="narrateur">Nom de la voix</label>
-            <small>Le prénom que la voix donne au départ</small>
-          </div>
-          <input id="narrateur" type="text" className="champ" value={r.narrateur ?? ""} maxLength={24} placeholder="Léa"
-            onChange={(e) => s.reglerReglages({ narrateur: e.target.value })} />
         </div>
         <div className="reglage">
           <div className="corps">
@@ -65,14 +72,7 @@ export default function EcranReglages({ s }) {
         </div>
         <div className="reglage">
           <div className="corps">
-            <label htmlFor="conteur">Voix du conteur</label>
-            <small>Récits enregistrés avec la voix d'Échappée (téléchargés en roulant, ~200 Ko par lieu). Décoché : la voix du téléphone lit tout.</small>
-          </div>
-          <input id="conteur" type="checkbox" checked={r.voixConteur !== false} onChange={(e) => s.reglerReglages({ voixConteur: e.target.checked })} />
-        </div>
-        <div className="reglage">
-          <div className="corps">
-            <label htmlFor="voix">Voix du téléphone</label>
+            <label htmlFor="voix">Voix du téléphone (Léa)</label>
             <small>{voix.length ? `${voix.length} voix françaises sur ce téléphone · les voix « en ligne » sont plus naturelles · sert aux annonces et en secours` : "Aucune voix française trouvée : installez « Synthèse vocale Google » et une voix fr-FR dans les réglages Android"}</small>
           </div>
           <div className="voix-choix">
