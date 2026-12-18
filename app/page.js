@@ -34,7 +34,7 @@ export default function Accueil() {
   if (etape) return (
     <main className={`app ${s.reglages.eco ? "eco" : ""}`}>
       <header className="entete"><span className="marque">Échappée</span></header>
-      {etape === "sortie" && <EcranSortie s={s} onChoisi={() => setEtape("conteur")} />}
+      {etape === "sortie" && <EcranSortie s={s} onChoisi={() => setEtape("conteur")} onRetour={() => setEtape(null)} />}
       {etape === "conteur" && <EcranConteur s={s} onChoisi={() => setEtape(null)} onRetour={() => setEtape("sortie")} />}
     </main>
   );

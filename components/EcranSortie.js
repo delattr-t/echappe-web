@@ -5,7 +5,7 @@ import { IcPied, IcVelo, IcMoto, IcVoiture } from "./Icones";
 const ICONES = { pied: IcPied, velo: IcVelo, moto: IcMoto, voiture: IcVoiture };
 
 /** Écran 1 : comment on se déplace. Pose le préréglage puis passe au choix du conteur. */
-export default function EcranSortie({ s, onChoisi }) {
+export default function EcranSortie({ s, onChoisi, onRetour }) {
   const actuel = s.reglages.deplacement;
   return (
     <div className="choix">
@@ -19,6 +19,7 @@ export default function EcranSortie({ s, onChoisi }) {
           </button>); })}
       </div>
       <p className="note">Le rayon, la longueur des récits et leur cadence en découlent. Tout reste réglable ensuite.</p>
+      {actuel && <button className="lien" aria-label="Retour à la carte" onClick={() => onRetour?.()}>← Retour à la carte</button>}
     </div>
   );
 }
