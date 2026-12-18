@@ -8,6 +8,7 @@ async def main():
         await pg.evaluate("() => window.__echappee.choisirDeplacement('voiture')")
         r = await reglages(pg)
         check(r.get("deplacement") == "voiture" and r.get("rayon") == 900 and r.get("pointDeVue") == "aucun" and r.get("detailsMuets") is True, f"préréglage voiture posé : {r}")
+        await pg.reload(); await pg.wait_for_timeout(800)  # déplacement mémorisé : l'appli s'ouvre directement sur la carte
         await pg.get_by_role("radio", name="Simulation").click(); await pg.get_by_role("button", name="Départ").click()
         await pg.wait_for_timeout(9000)
         tts = await pg.evaluate("() => window.__tts")
