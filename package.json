@@ -1,12 +1,13 @@
 {
   "name": "echappee-web",
-  "version": "2.4.2",
+  "version": "2.5.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "node --test lib/*.test.mjs"
   },
   "dependencies": {
     "maplibre-gl": "^6.20.0",

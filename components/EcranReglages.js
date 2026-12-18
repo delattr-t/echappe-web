@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import { voixFrancaises, nomVoix, essayerVoix, voixDisponible } from "../lib/voix";
 import { NIVEAUX } from "../lib/recit";
-import { POINTS_DE_VUE } from "../lib/scene";
 import { VERSION, DATE_VERSION } from "../lib/version";
 
 export default function EcranReglages({ s }) {
@@ -18,7 +17,8 @@ export default function EcranReglages({ s }) {
   }, []);
   return (
     <div>
-      <h1 className="page">Réglages</h1>
+      <h1 className="page">Avancé</h1>
+      <p className="note">Déplacement et conteur se choisissent depuis la carte, par le bandeau en haut.</p>
 
       <div className="groupe">
         <span className="surtitre">Longueur des récits</span>
@@ -30,18 +30,6 @@ export default function EcranReglages({ s }) {
           ))}
         </div>
         <p className="note">Si un lieu n'a pas encore la longueur choisie, l'app lit la plus proche disponible. Aujourd'hui, le catalogue est surtout en Flash.</p>
-      </div>
-
-      <div className="groupe">
-        <span className="surtitre">Point de vue du conteur</span>
-        <div className="niveaux" role="radiogroup" aria-label="Point de vue du conteur">
-          {POINTS_DE_VUE.map((p) => (
-            <button key={p.id} role="radio" aria-checked={(r.pointDeVue || "aucun") === p.id} onClick={() => s.reglerReglages({ pointDeVue: p.id })}>
-              <strong>{p.nom}</strong>
-            </button>
-          ))}
-        </div>
-        <p className="note">{POINTS_DE_VUE.find((p) => p.id === (r.pointDeVue || "aucun"))?.desc} À écouter au casque ; agit sur la voix enregistrée de Julien, pas sur la synthèse.</p>
       </div>
 
       <div className="groupe">

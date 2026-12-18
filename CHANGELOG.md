@@ -2,6 +2,12 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 2.5.0 — 18 décembre 2026
+- Au lancement, l'appli demande comment vous vous déplacez (à pied, vélo, moto, voiture) puis qui vous raconte (voix seule, hélico, moto derrière, dans la roue), avec un bouton « Écouter » de 5 s par conteur. Les réglages en découlent : rayon, longueur des récits, cadence, détails de ville muets en voiture. Un conteur incompatible avec le déplacement retombe sur la voix seule.
+- Les deux choix sont mémorisés ; un bandeau « Vélo · Hélico » en haut de la carte permet de les changer sans couper la sortie.
+- Les réglages fins passent sous « Avancé » ; le point de vue n'y figure plus.
+- Tests : `npm test` (unitaires Node) et `tests/e2e/*.py` (parcours Playwright).
+
 ## 2.4.2 — 17 décembre 2026
 - Correctif : avec un point de vue choisi mais sans règle CORS sur R2, tous les audios échouaient (voix de synthèse partout) et le nom du lieu se répétait en boucle. L'appli vérifie maintenant une fois si R2 répond en CORS ; sinon, la voix de Julien joue brute, sans traitement. Une erreur de lecture ne déclenche plus qu'une seule reprise.
 
