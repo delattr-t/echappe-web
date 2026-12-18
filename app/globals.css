@@ -206,3 +206,4 @@ nav.onglets button[aria-current="page"]{color:var(--or)}
 .lien{align-self:flex-start;background:none;border:0;color:var(--gris-2);font-size:14px;cursor:pointer;padding:6px 0}
 .bandeau{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 14px;margin-bottom:10px;border-radius:14px;border:1px solid var(--bord-2);background:var(--carte-2);color:var(--creme);font-size:15px;font-weight:600;cursor:pointer}
 .bandeau svg{color:var(--gris-2)}
+.ecouter:disabled{opacity:.4;cursor:default}
