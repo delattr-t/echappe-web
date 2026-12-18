@@ -15,6 +15,11 @@ export const IcLecture = (p) => (<svg width="36" height="36" viewBox="0 0 24 24"
 export const IcEpingle = (p) => (<svg width="22" height="22" viewBox="0 0 24 24" {...base} {...p}><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z" /><circle cx="12" cy="10" r="2.5" /></svg>);
 export const IcChevron = (p) => (<svg width="20" height="20" viewBox="0 0 24 24" {...base} {...p}><path d="M9 18l6-6-6-6" /></svg>);
 export const IcDrapeau = (p) => (<svg width="18" height="18" viewBox="0 0 24 24" {...base} {...p}><path d="M4 22V4a1 1 0 0 1 1-1h11l-1 4 1 4H5" /></svg>);
+export const IcPied = (p) => (<svg width="32" height="32" viewBox="0 0 24 24" {...base} {...p}><circle cx="13" cy="4" r="1.5" /><path d="M9 21l2-6 3 2v4M8 12l3-3 3 1 2 3h3M11 9l-1 5-3 2" /></svg>);
+export const IcVelo = (p) => (<svg width="32" height="32" viewBox="0 0 24 24" {...base} {...p}><circle cx="5.5" cy="17" r="3.5" /><circle cx="18.5" cy="17" r="3.5" /><path d="M5.5 17l4-8h6l3 8M9.5 9l-1-3h3M15.5 9l3 8" /></svg>);
+export const IcMoto = (p) => (<svg width="32" height="32" viewBox="0 0 24 24" {...base} {...p}><circle cx="5" cy="17" r="3" /><circle cx="19" cy="17" r="3" /><path d="M5 17l3-6h5l3 3h3M8 11l-2-3h3M13 11l2-5h3" /></svg>);
+export const IcVoiture = (p) => (<svg width="32" height="32" viewBox="0 0 24 24" {...base} {...p}><path d="M3 15l2-6a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 6v4H3z" /><circle cx="7.5" cy="17" r="1.5" /><circle cx="16.5" cy="17" r="1.5" /><path d="M3 15h18" /></svg>);
+export const IcEcouter = (p) => (<svg width="16" height="16" viewBox="0 0 24 24" {...base} {...p}><path d="M4 13v-2a8 8 0 0 1 16 0v2" /><rect x="3" y="13" width="4" height="6" rx="1" /><rect x="17" y="13" width="4" height="6" rx="1" /></svg>);
 export const IcPetitPlay = (p) => (<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...p}><path d="M7 5v14l12-7z" /></svg>);
 
 /** Médaille dorée avec le pictogramme de catégorie fine (clé de lib/categories.js). */

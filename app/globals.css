@@ -190,3 +190,17 @@ nav.onglets button[aria-current="page"]{color:var(--or)}
 .voix-choix{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 .voix-choix .champ{width:170px;max-width:45vw;text-overflow:ellipsis}
 .petit-bouton{height:36px;width:auto;padding:0 14px;font-size:14px;background:#2a2a28;color:var(--creme)}
+
+/* écrans de choix d'entrée (Quelle sortie ? / Qui te raconte ?) */
+.choix{display:flex;flex-direction:column;gap:14px;padding-top:18px}
+.tuiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tuile{min-height:120px;padding:14px 12px;border-radius:18px;border:1px solid var(--bord);background:var(--carte-2);color:var(--creme);cursor:pointer;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:4px;text-align:left}
+.tuile svg{margin-bottom:auto;opacity:.9}
+.tuile strong{font-size:17px;font-weight:600}
+.tuile small{font-size:12px;opacity:.75;line-height:1.3}
+.tuile[aria-checked="true"]{background:var(--or);border-color:var(--or);color:#141413}
+.tuile-conteur{display:flex;flex-direction:column;gap:6px}
+.tuile-conteur .tuile{flex:1;width:100%}
+.ecouter{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;border-radius:999px;border:1px solid var(--bord-2);background:transparent;color:var(--creme-2);font-size:13px;cursor:pointer}
+.lien{align-self:flex-start;background:none;border:0;color:var(--gris-2);font-size:14px;cursor:pointer;padding:6px 0}
