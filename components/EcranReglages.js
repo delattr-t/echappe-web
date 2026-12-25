@@ -59,7 +59,7 @@ export default function EcranReglages({ s }) {
         <div className="reglage">
           <div className="corps">
             <label htmlFor="accueil">Message de bienvenue au départ</label>
-            <small>« Bienvenue sur Échappée… je suis {r.voixConteur === false ? "Léa" : "Julien"}, nous traversons les Yvelines »</small>
+            <small>« Bienvenue sur Échappée… Aujourd'hui, nous traversons les Yvelines »</small>
           </div>
           <input id="accueil" type="checkbox" checked={r.accueil !== false} onChange={(e) => s.reglerReglages({ accueil: e.target.checked })} />
         </div>

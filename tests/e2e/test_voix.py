@@ -1,4 +1,4 @@
-"""Voix : Julien par défaut et se présente ; Léa = tout en synthèse ; la suite d'un Flash ne redit pas le nom du lieu ; réglage Voix Julien/Léa."""
+"""Voix : Julien par défaut, sans présentation ; Léa = tout en synthèse ; la suite d'un Flash ne redit pas le nom du lieu ; réglage Voix Julien/Léa."""
 import asyncio, sys; sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from socle import *
 from playwright.async_api import async_playwright
@@ -10,7 +10,7 @@ async def main():
         r2 = []; pg.on("request", lambda q: r2.append(q.url) if "r2.dev" in q.url else None)
         await pg.get_by_role("radio", name="Simulation").click(); await pg.get_by_role("button", name="Départ").click(); await pg.wait_for_timeout(9000)
         tts = await pg.evaluate("() => window.__tts")
-        check("Je suis Julien." in tts and "Je suis votre conteur." not in tts, f"Julien se présente : {tts}")
+        check("Bonne route." in tts and not any("Je suis" in t for t in tts), f"bienvenue sans présentation : {tts}")
         # 3 — la suite (récit) après le flash ne redit pas « Le château de Rambouillet. »
         await pg.get_by_role("button", name="Continuer l'histoire de Château de Rambouillet").click(); await pg.wait_for_timeout(5000)
         tts = await pg.evaluate("() => window.__tts")
@@ -22,7 +22,7 @@ async def main():
         r2 = []; pg.on("request", lambda q: r2.append(q.url) if "r2.dev" in q.url else None)
         await pg.get_by_role("radio", name="Simulation").click(); await pg.get_by_role("button", name="Départ").click(); await pg.wait_for_timeout(9000)
         tts = await pg.evaluate("() => window.__tts")
-        check("Je suis Léa." in tts, f"Léa se présente : {tts}")
+        check("Bonne route." in tts and not any("Je suis" in t for t in tts), f"Léa : bienvenue sans présentation : {tts}")
         check(not r2, f"aucun MP3 demandé avec Léa : {r2[:3]}")
         # 4 — réglage Voix
         await pg.locator("nav.onglets button", has_text="Réglages").click(); await pg.wait_for_timeout(300)
