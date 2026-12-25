@@ -2,6 +2,13 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 2.5.3 — 25 décembre 2026
+- La voix ne se présente plus au départ (« Je suis Julien. » / « Je suis Léa. » retirés).
+- Les noms annoncés prennent leur article : « le bassin de Neptune », « la rue des Réservoirs », « l'hippodrome de Rambouillet » (687 lieux). Les communes restent sans article.
+- Ces noms ont une nouvelle brique MP3 (`l-<id>-a`) ; tant qu'elle n'est pas en ligne, l'ancien enregistrement de Julien est joué, pas la synthèse.
+- Correctif : quand un MP3 manquait avec un point de vue actif, le nom du lieu pouvait être dit deux fois.
+- Un MP3 absent ne coupe plus l'effet du point de vue pour le reste de la sortie.
+
 ## 2.5.2 — 18 décembre 2026
 - Point de vue : le bruit du transport (pales, moteur, pneus) ne s'entend plus que pendant qu'un audio du conteur joue ; silence complet entre deux histoires et quand la voix du téléphone parle. Il monte en 0,3 s et s'éteint en douceur.
 - Pales de l'hélico ramenées à 6 %.
