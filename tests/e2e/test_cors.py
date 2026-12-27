@@ -5,7 +5,7 @@ from playwright.async_api import async_playwright
 async def main():
     async with async_playwright() as p:
         lieu = LIEU(1, "Château de Rambouillet", 3, "Le grand château."); lieu["recits"]["flash"]["audio_url"] = "http://127.0.0.1:3203/78/1_flash.mp3"
-        b, pg = await ouvrir(p, [lieu], {"deplacement": "velo", "pointDeVue": "helico", "accueil": False, "proposerSuite": False}, URL + "?test=1&audio=http://127.0.0.1:3203")
+        b, pg = await ouvrir(p, [lieu], {"deplacement": "velo", "pointDeVue": "helico", "accueil": False, "proposerSuite": False}, URL + "&test=1&audio=http://127.0.0.1:3203")
         mp3 = []; pg.on("request", lambda q: mp3.append(q.url) if "3203" in q.url else None)
         await pg.get_by_role("radio", name="Simulation").click(); await pg.get_by_role("button", name="Départ").click(); await pg.wait_for_timeout(9000)
         tts = await pg.evaluate("() => window.__tts")

@@ -2,7 +2,7 @@
 import asyncio, json, sys
 from playwright.async_api import async_playwright
 
-URL = "http://localhost:3123/"
+URL = "http://localhost:3123/?simulation=1"
 LIEU = lambda id, titre, imp, texte: {"id": id, "titre": titre, "nom": titre, "commune": "Rambouillet", "lat": 48.5297, "lng": 2.0116,
     "rayon_m": 450, "categorie": "autre", "importance": imp, "distance_m": 30, "recits": {"flash": {"texte": texte, "audio_url": None}, "recit": {"texte": texte + " (long)", "audio_url": None}}}
 INIT = """window.__tts=[]; const S=window.speechSynthesis; if(S){S.speak=(u)=>{window.__tts.push(u.text); u.onend&&setTimeout(()=>u.onend(),50);}; S.cancel=()=>{};}"""

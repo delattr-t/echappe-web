@@ -8,7 +8,7 @@ window.AudioContext = function(...a){ window.__ctx++; const c = new AC(...a); co
   c.createMediaElementSource = (el) => { window.__branch.push(el.crossOrigin); return o(el); }; return c; };"""
 async def main():
     async with async_playwright() as p:
-        b, pg = await ouvrir(p, [], None, URL + "?test=1&audio=http://127.0.0.1:3202")
+        b, pg = await ouvrir(p, [], None, URL + "&test=1&audio=http://127.0.0.1:3202")
         await pg.add_init_script(SONDE)
         await pg.evaluate("() => localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(800)
         await pg.get_by_role("radio", name="Vélo").click(); await pg.wait_for_timeout(1500)  # laisse la sonde CORS répondre

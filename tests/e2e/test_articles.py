@@ -7,7 +7,7 @@ AudioContext.prototype.createMediaElementSource = function (el) { window.__branc
 async def main():
     async with async_playwright() as p:
         l = LIEU(7, "Bassin de Neptune", 3, "Neptune trône."); l["commune"] = "Versailles"; l["recits"]["flash"]["audio_url"] = "http://127.0.0.1:3202/78/7_flash.mp3"
-        b, pg = await ouvrir(p, [l], {"deplacement": "velo", "pointDeVue": "helico", "accueil": False, "proposerSuite": False}, URL + "?test=1&audio=http://127.0.0.1:3202")
+        b, pg = await ouvrir(p, [l], {"deplacement": "velo", "pointDeVue": "helico", "accueil": False, "proposerSuite": False}, URL + "&test=1&audio=http://127.0.0.1:3202")
         await pg.add_init_script(SONDE)
         await pg.reload(); await pg.wait_for_timeout(800)
         mp3 = []; pg.on("request", lambda q: mp3.append(q.url.split("/")[-1]) if "3202" in q.url else None)
