@@ -4,7 +4,7 @@ from playwright.async_api import async_playwright
 LIEUX = [LIEU(1, "Château de Rambouillet", 3, "Le grand château."), LIEU(2, "Lavoir de Rambouillet", 1, "Le petit lavoir.")]
 async def main():
     async with async_playwright() as p:
-        b, pg = await ouvrir(p, LIEUX, {"rayon": 300, "pointDeVue": "velo", "accueil": False}, URL + "?test=1")
+        b, pg = await ouvrir(p, LIEUX, {"rayon": 300, "pointDeVue": "velo", "accueil": False}, URL + "&test=1")
         await pg.evaluate("() => window.__echappee.choisirDeplacement('voiture')")
         r = await reglages(pg)
         check(r.get("deplacement") == "voiture" and r.get("rayon") == 900 and r.get("pointDeVue") == "aucun" and r.get("detailsMuets") is True, f"préréglage voiture posé : {r}")

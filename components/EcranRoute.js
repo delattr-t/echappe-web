@@ -78,12 +78,12 @@ export default function EcranRoute({ s, ouvrirSortie }) {
           </>
         ) : (
           <div className="depart-bloc">
-            <p className="silence">Choisissez GPS ou simulation, puis Départ. Ensuite, plus besoin de regarder l'écran.</p>
-            <div className="segment" role="radiogroup" aria-label="Source de position" style={{ "--n": 2 }}>
+            <p className="silence">Appuyez sur Départ et autorisez la localisation. Ensuite, plus besoin de regarder l'écran.</p>
+            {s.simulationVisible && <div className="segment" role="radiogroup" aria-label="Source de position" style={{ "--n": 2 }}>
               {[["gps", "GPS réel"], ["simulation", "Simulation"]].map(([k, l]) => (
                 <button key={k} role="radio" aria-checked={mode === k} onClick={() => s.choisirMode(k)}>{l}</button>
               ))}
-            </div>
+            </div>}
             <button className="bouton or grand" onClick={s.demarrer}>Départ</button>
             {mode === "simulation" && (
               <p className="note">Simulation : un cycliste virtuel roule de Dourdan à Rambouillet (accéléré ×6) pour tester la voix sans sortir.</p>
@@ -144,7 +144,7 @@ export default function EcranRoute({ s, ouvrirSortie }) {
             </div>
           )}
           {!liste.length && (
-            <p className="vide">Aucun lieu raconté à moins de 12 km. Le catalogue couvre pour l'instant les Yvelines et quelques lieux voisins.</p>
+            <p className="vide">Aucun lieu raconté à moins de 12 km. Le catalogue couvre pour l'instant les Yvelines, l'Essonne et le Pas-de-Calais.</p>
           )}
           <div className="liste" ref={refListe}>
             {liste.map((l) => {

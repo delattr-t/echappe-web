@@ -2,6 +2,12 @@
 
 Le numéro affiché en bas de l'écran Réglages dit quelle version tourne sur le téléphone.
 
+## 2.5.4 — 27 décembre 2026
+- Le mode simulation n'apparaît plus ; il reste accessible pour les tests avec `?simulation=1` dans l'adresse.
+- Localisation refusée : retour au bouton Départ, avec l'explication pour l'autoriser.
+- Un utilisateur immobile entend le lieu où il se trouve dès l'arrivée du catalogue, sans attendre de bouger ; « Signal GPS faible » s'efface quand le signal revient.
+- Message « aucun lieu » : le catalogue annoncé est à jour (Yvelines, Essonne, Pas-de-Calais).
+
 ## 2.5.3 — 25 décembre 2026
 - La voix ne se présente plus au départ (« Je suis Julien. » / « Je suis Léa. » retirés).
 - Les noms annoncés prennent leur article : « le bassin de Neptune », « la rue des Réservoirs », « l'hippodrome de Rambouillet » (687 lieux). Les communes restent sans article.
